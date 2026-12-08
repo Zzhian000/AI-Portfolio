@@ -113,7 +113,7 @@ jobs:
       - name: Build web image
         run: docker build -f frontend/Dockerfile -t career-web:ci frontend
       - name: Scan API image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: career-api:ci
@@ -121,7 +121,7 @@ jobs:
           ignore-unfixed: true
           exit-code: "1"
       - name: Scan web image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: career-web:ci
