@@ -1,4 +1,31 @@
 services:
+  mock-llm:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    command: ["python", "scripts/mock_llm_server.py"]
+    expose:
+      - "8090"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/healthz', timeout=2)",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
   api:
     environment:
       SMS_PROVIDER_MODE: development
+      ALLOW_PRIVATE_MODEL_BASE_URL: "true"
+      BUILTIN_LLM_BASE_URL: http://mock-llm:8090/v1
+      BUILTIN_LLM_API_KEY: e2e-test-key
+      BUILTIN_LLM_MODEL: glm-4.7-flash
+      BUILTIN_LLM_LABEL: E2E Mock GLM
+    depends_on:
+      mock-llm:
+        condition: service_healthy
