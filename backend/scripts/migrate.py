@@ -35,14 +35,16 @@ def bootstrap_or_upgrade(database_url: str | None = None) -> str:
         url = f"sqlite:///{(PROJECT_ROOT / relative).as_posix()}"
     config = Config(str(ALEMBIC_CONFIG))
     config.set_main_option("sqlalchemy.url", url)
+    config.attributes["database_url"] = url
     engine, _ = create_engine_and_factory(url)
     tables = set(inspect(engine).get_table_names())
     if tables and "alembic_version" not in tables:
         # Existing installs predate Alembic. Create only missing current tables,
-        # then mark the verified current schema as the baseline.
+        # mark the pre-Alembic schema as baseline, then apply forward migrations.
         Base.metadata.create_all(bind=engine)
         command.stamp(config, BASELINE_REVISION)
-        result = "stamped_existing"
+        command.upgrade(config, "head")
+        result = "stamped_existing_upgraded"
     else:
         command.upgrade(config, "head")
         result = "upgraded"
