@@ -1849,6 +1849,7 @@ mailpit (仅开发)
 
 | 版本 | 日期 | 变更 | 原因 |
 |---|---|---|---|
+| V2.1 | 2026-12-08 | 增加生产 Compose、迁移开关、协议同意记录、退出所有设备、备份恢复、健康监控和非 root 容器 | 生产与安全硬化 |
 | V2.0 | 2026-12-07 | 完成短信三档限流/失败回滚、健康检查、Alembic、AI 90 秒时限、完整导出/删除、路由拆分与生产密钥门禁 | 审计硬化闭环 |
 | V1.2 | 2026-12-03 | 本机登录支持本地反向代理私网来源；完成 Docker Compose 实际验证 | 本地容器部署 |
 | V1.1 | 2026-12-03 | 新增本机持久会话、官方岗位快照、岗位发现、公司相关性与保存接口 | V1.1 大版本更新 |
@@ -2122,6 +2123,15 @@ basic
 - Alembic baseline 重复启动、现有数据库 stamp 与 pytest 均通过；
 - 模型 Provider 总调用时限不超过 90 秒，超时返回可重试错误且不删除用户输入；
 - production 缺失、示例或过短的应用密钥时拒绝启动；
+- production 必须使用 HTTPS 域名、非 SQLite 数据库、完整内置模型和阿里云短信配置；
+- production 关闭公开 `/docs` 与 `/openapi.json`；
+- 生产启动迁移通过 `RUN_DB_MIGRATIONS_ON_STARTUP=false` 关闭，由独立 migrate 服务执行 Alembic；
+- 用户协议版本和同意时间写入用户记录；
+- 用户可撤销当前账号的全部 Session；
+- PostgreSQL 每日自动备份并支持隔离数据库恢复；
+- 健康检查返回数据库、Redis、模型与短信配置状态；
+- 产品侧不设置用户 AI 次数上限，保留上游 429 退避和明确降级；
+- API 和 Web 容器以非 root 用户运行，运行镜像无修复版 Critical/High；
 - 删除投递不删除历史深挖；
 - Docker 容器能安装中英文 Tesseract 并完成 OCR；
 - PostgreSQL 和 SQLite 测试环境均不发生模型/Schema 漂移。

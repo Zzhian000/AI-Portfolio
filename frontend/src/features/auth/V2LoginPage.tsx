@@ -37,9 +37,11 @@ export function V2LoginPage() {
   const [devCode, setDevCode] = useState<string | null>(null);
   const [cooldown, setCooldown] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const showLocalLogin = import.meta.env.VITE_ENABLE_LOCAL_LOGIN === "true";
 
   const requestCode = useMutation({
-    mutationFn: () => api.requestCode(phone),
+    mutationFn: () => api.requestCode(phone, acceptedTerms),
     onSuccess: (result) => {
       setCodeSent(true);
       setDevCode(result.dev_code ?? null);
@@ -54,7 +56,7 @@ export function V2LoginPage() {
   });
 
   const login = useMutation({
-    mutationFn: () => api.verifyCode(phone, code),
+    mutationFn: () => api.verifyCode(phone, code, acceptedTerms),
     onSuccess: async () => {
       queryClient.clear();
       await queryClient.invalidateQueries({ queryKey: ["me"] });
@@ -119,6 +121,10 @@ export function V2LoginPage() {
               setError("请先获取验证码。");
               return;
             }
+            if (!acceptedTerms) {
+              setError("请先阅读并同意用户协议和隐私政策。");
+              return;
+            }
             setError(null);
             login.mutate();
           }}
@@ -154,7 +160,12 @@ export function V2LoginPage() {
             <button
               className="button-secondary"
               type="button"
-              disabled={requestCode.isPending || phone.length !== 11 || cooldown > 0}
+              disabled={
+                requestCode.isPending ||
+                phone.length !== 11 ||
+                cooldown > 0 ||
+                !acceptedTerms
+              }
               onClick={() => requestCode.mutate()}
             >
               {requestCode.isPending
@@ -171,28 +182,49 @@ export function V2LoginPage() {
             <div className="v2-login__dev">验证码已发送至手机，请注意查收。</div>
           ) : null}
           <div className="v2-login__provider">
-            {smsStatus.data?.configured
+            {smsStatus.data?.provider === "development"
+              ? "开发环境使用本地验证码"
+              : smsStatus.data?.configured
               ? "短信由阿里云号码认证服务发送"
               : smsStatus.data?.access_key_configured
                 ? "阿里云 Key 已连接，待配置赠送签名与模板"
                 : "开发环境使用本地验证码"}
           </div>
+          <label className="v2-login__consent">
+            <input
+              type="checkbox"
+              checked={acceptedTerms}
+              onChange={(event) => setAcceptedTerms(event.target.checked)}
+            />
+            <span>
+              我已阅读并同意
+              <a href="/terms" target="_blank" rel="noreferrer">《用户协议》</a>
+              和
+              <a href="/privacy" target="_blank" rel="noreferrer">《隐私政策》</a>
+            </span>
+          </label>
           {error ? <div className="v2-login__error" role="alert">{error}</div> : null}
-          <button className="v2-login__submit" type="submit" disabled={login.isPending}>
+          <button
+            className="v2-login__submit"
+            type="submit"
+            disabled={login.isPending || !acceptedTerms}
+          >
             {login.isPending ? "正在登录…" : "登录 / 注册"}
             <ArrowRight size={16} />
           </button>
-          <button
-            className="v2-login__local"
-            type="button"
-            disabled={localSession.isPending}
-            onClick={() => {
-              setError(null);
-              localSession.mutate();
-            }}
-          >
-            {localSession.isPending ? "正在进入…" : "本机快速进入（仅开发/测试环境）"}
-          </button>
+          {showLocalLogin ? (
+            <button
+              className="v2-login__local"
+              type="button"
+              disabled={localSession.isPending}
+              onClick={() => {
+                setError(null);
+                localSession.mutate();
+              }}
+            >
+              {localSession.isPending ? "正在进入…" : "本机快速进入（仅开发/测试环境）"}
+            </button>
+          ) : null}
         </form>
       </section>
     </main>

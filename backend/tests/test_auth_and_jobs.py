@@ -35,10 +35,39 @@ def test_production_requires_explicit_application_secrets(monkeypatch):
         AppConfig()
 
     monkeypatch.setenv("APP_ENCRYPTION_KEY", "e" * 64)
+    monkeypatch.setenv("APP_BASE_URL", "https://app.example.com")
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://career:secret@db/career")
+    monkeypatch.setenv("ALLOWED_ORIGINS", "https://app.example.com")
+    monkeypatch.setenv("BUILTIN_LLM_BASE_URL", "https://open.bigmodel.cn/api/paas/v4")
+    monkeypatch.setenv("BUILTIN_LLM_API_KEY", "test-model-key")
+    monkeypatch.setenv("BUILTIN_LLM_MODEL", "glm-4.7-flash")
+    monkeypatch.setenv("ALIBABA_CLOUD_ACCESS_KEY_ID", "test-access-key")
+    monkeypatch.setenv("ALIBABA_CLOUD_ACCESS_KEY_SECRET", "test-access-secret")
+    monkeypatch.setenv("ALIYUN_SMS_SIGN_NAME", "test-sign")
+    monkeypatch.setenv("ALIYUN_SMS_TEMPLATE_CODE", "100001")
+    monkeypatch.setenv("SMS_PROVIDER_MODE", "auto")
     config = AppConfig()
     assert config.app_env == "production"
     assert config.session_secret == "s" * 64
     assert config.encryption_key == "e" * 64
+    assert config.run_db_migrations_on_startup is False
+
+
+def test_production_requires_terms_consent(client):
+    client.app.state.config.app_env = "production"
+    response = client.post(
+        "/api/v1/auth/request-code",
+        json={"phone": "13800138000"},
+    )
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "E_INPUT"
+
+
+def test_production_rejects_local_session(client):
+    client.app.state.config.app_env = "production"
+    response = client.post("/api/v1/auth/local-session")
+    assert response.status_code == 403
+    assert response.json()["error"]["code"] == "E_PERMISSION"
 
 
 def test_auth_profile_and_health(client):
@@ -86,6 +115,13 @@ def test_auth_profile_and_health(client):
     )
     assert local_model.status_code == 200
     assert local_model.json()["success"] is True
+
+
+def test_logout_all_revokes_every_session(client):
+    login(client)
+    response = client.post("/api/v1/auth/logout-all")
+    assert response.status_code == 204
+    assert client.get("/api/v1/me").status_code == 401
 
 
 def test_short_jd_rejected_and_long_jd_analyzed(client):

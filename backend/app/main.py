@@ -104,6 +104,9 @@ load_dotenv(PROJECT_ROOT / ".env", override=False)
 class AppConfig:
     def __init__(self, database_url: str | None = None) -> None:
         self.app_env = os.getenv("APP_ENV", "development")
+        self.app_base_url = os.getenv(
+            "APP_BASE_URL", "http://localhost:4173"
+        ).rstrip("/")
         self.database_url = database_url or os.getenv(
             "DATABASE_URL", "sqlite:///./runtime/career_agent.db"
         )
@@ -144,6 +147,25 @@ class AppConfig:
             ).split(",")
             if item.strip()
         ]
+        if self.app_env == "production":
+            if not self.app_base_url.startswith("https://"):
+                raise RuntimeError("APP_BASE_URL must use HTTPS in production.")
+            if self.database_url.startswith("sqlite"):
+                raise RuntimeError("SQLite is not allowed in production.")
+            if any(
+                origin == "*"
+                or "localhost" in origin
+                or "127.0.0.1" in origin
+                or not origin.startswith("https://")
+                for origin in self.origins
+            ):
+                raise RuntimeError(
+                    "ALLOWED_ORIGINS must contain only production HTTPS origins."
+                )
+        self.run_db_migrations_on_startup = os.getenv(
+            "RUN_DB_MIGRATIONS_ON_STARTUP",
+            "false" if self.app_env == "production" else "true",
+        ).lower() in {"1", "true", "yes"}
         private_default = "true" if self.app_env in {"development", "test"} else "false"
         self.allow_private_model = os.getenv(
             "ALLOW_PRIVATE_MODEL_BASE_URL", private_default
@@ -178,6 +200,28 @@ class AppConfig:
         self.aliyun_sms_global_daily_limit = int(
             os.getenv("ALIYUN_SMS_GLOBAL_DAILY_LIMIT", "80")
         )
+        self.sms_provider_mode = os.getenv("SMS_PROVIDER_MODE", "auto").lower()
+        if self.app_env == "production":
+            if not self.builtin_llm_enabled:
+                raise RuntimeError(
+                    "Production requires BUILTIN_LLM_BASE_URL, "
+                    "BUILTIN_LLM_API_KEY and BUILTIN_LLM_MODEL."
+                )
+            if self.sms_provider_mode != "auto":
+                raise RuntimeError(
+                    "SMS_PROVIDER_MODE must be auto in production."
+                )
+            if not all(
+                (
+                    self.aliyun_access_key_id,
+                    self.aliyun_access_key_secret,
+                    self.aliyun_sms_sign_name,
+                    self.aliyun_sms_template_code,
+                )
+            ):
+                raise RuntimeError(
+                    "Production requires complete Alibaba Cloud SMS credentials."
+                )
 
 
 def _iso(value) -> str | None:
@@ -324,6 +368,9 @@ def _request_ip(request: Request | None) -> str:
     if request is None:
         return "unknown"
     forwarded = request.headers.get("x-real-ip")
+    if forwarded:
+        return forwarded.split(",", 1)[0].strip()
+    forwarded = request.headers.get("x-forwarded-for")
     if forwarded:
         return forwarded.split(",", 1)[0].strip()
     return request.client.host if request.client else "unknown"
@@ -964,16 +1011,18 @@ def create_app(
     async def lifespan(app: FastAPI):
         if testing:
             Base.metadata.create_all(bind=engine)
-        else:
+        elif config.run_db_migrations_on_startup:
             bootstrap_or_upgrade(config.database_url)
         yield
         engine.dispose()
 
+    expose_api_docs = config.app_env != "production"
     app = FastAPI(
         title="经问 API",
         version="0.1.0",
-        docs_url="/docs",
+        docs_url="/docs" if expose_api_docs else None,
         redoc_url=None,
+        openapi_url="/openapi.json" if expose_api_docs else None,
         lifespan=lifespan,
     )
     app.state.config = config

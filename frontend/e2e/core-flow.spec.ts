@@ -16,6 +16,7 @@ async function enterLocalWorkspace(page: Page) {
 async function enterFreshTestWorkspace(page: Page) {
   const phone = `199${Date.now().toString().slice(-8)}`;
   await page.goto("/");
+  await page.getByRole("checkbox", { name: /我已阅读并同意/ }).check();
   await page.getByLabel("手机号码").fill(phone);
   await page.getByRole("button", { name: "获取验证码" }).click();
   await expect(page.getByText(/本地开发验证码/)).toBeVisible();

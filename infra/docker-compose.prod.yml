@@ -1,0 +1,209 @@
+name: career-evidence-agent-prod
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-api-image: &api-image
+  build:
+    context: ..
+    dockerfile: backend/Dockerfile
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: career
+      POSTGRES_USER: career
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.production}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U career -d career"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    volumes:
+      - career_postgres:/var/lib/postgresql/data
+    logging: *default-logging
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - exec redis-server --appendonly yes --requirepass "$${REDIS_PASSWORD}"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env.production}
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - career_redis:/data
+    logging: *default-logging
+
+  migrate:
+    <<: *api-image
+    env_file:
+      - path: ${PROD_ENV_FILE:-../.env.production}
+        required: true
+    environment:
+      APP_ENV: production
+      APP_BASE_URL: https://${APP_DOMAIN:?set APP_DOMAIN in .env.production}
+      ALLOWED_ORIGINS: https://${APP_DOMAIN}
+      DATABASE_URL: postgresql+psycopg://career:${POSTGRES_PASSWORD}@postgres:5432/career
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      RUN_DB_MIGRATIONS_ON_STARTUP: "false"
+      ALLOW_PRIVATE_MODEL_BASE_URL: "false"
+      SMS_PROVIDER_MODE: auto
+    command: ["python", "scripts/migrate.py"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    logging: *default-logging
+
+  api:
+    <<: *api-image
+    restart: unless-stopped
+    env_file:
+      - path: ${PROD_ENV_FILE:-../.env.production}
+        required: true
+    environment:
+      APP_ENV: production
+      APP_BASE_URL: https://${APP_DOMAIN:?set APP_DOMAIN in .env.production}
+      ALLOWED_ORIGINS: https://${APP_DOMAIN}
+      DATABASE_URL: postgresql+psycopg://career:${POSTGRES_PASSWORD}@postgres:5432/career
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      RUN_DB_MIGRATIONS_ON_STARTUP: "false"
+      ALLOW_PRIVATE_MODEL_BASE_URL: "false"
+      SMS_PROVIDER_MODE: auto
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/ready', timeout=4)",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 4
+      start_period: 30s
+    logging: *default-logging
+
+  web:
+    build:
+      context: ../frontend
+      args:
+        VITE_ENABLE_LOCAL_LOGIN: "false"
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/healthz | grep -q ok"]
+      interval: 30s
+      timeout: 5s
+      retries: 4
+      start_period: 15s
+    logging: *default-logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?set APP_DOMAIN in .env.production}
+    depends_on:
+      web:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging: *default-logging
+
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    entrypoint: ["sh", "/usr/local/bin/backup-postgres.sh"]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: career
+      POSTGRES_USER: career
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
+      BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backup-postgres.sh:/usr/local/bin/backup-postgres.sh:ro
+      - ${BACKUP_DIR:?set BACKUP_DIR in .env.production}:/backups
+    logging: *default-logging
+
+  monitor:
+    <<: *api-image
+    restart: unless-stopped
+    env_file:
+      - path: ${PROD_ENV_FILE:-../.env.production}
+        required: true
+    environment:
+      HEALTH_URL: http://api:8000/api/v1/health/ready
+      MONITOR_INTERVAL_SECONDS: ${MONITOR_INTERVAL_SECONDS:-60}
+      MONITOR_FAILURE_THRESHOLD: ${MONITOR_FAILURE_THRESHOLD:-3}
+      MONITOR_ALERT_COOLDOWN_SECONDS: ${MONITOR_ALERT_COOLDOWN_SECONDS:-900}
+      DISK_PATH: /backups
+      DISK_MIN_FREE_PERCENT: ${DISK_MIN_FREE_PERCENT:-10}
+      BACKUP_MAX_AGE_SECONDS: ${BACKUP_MAX_AGE_SECONDS:-172800}
+    command: ["python", "scripts/health_monitor.py"]
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ${BACKUP_DIR:?set BACKUP_DIR in .env.production}:/backups:ro
+    logging: *default-logging
+
+  maintenance:
+    <<: *api-image
+    restart: unless-stopped
+    env_file:
+      - path: ${PROD_ENV_FILE:-../.env.production}
+        required: true
+    environment:
+      DATABASE_URL: postgresql+psycopg://career:${POSTGRES_PASSWORD}@postgres:5432/career
+      ANALYTICS_RETENTION_DAYS: ${ANALYTICS_RETENTION_DAYS:-180}
+      REVOKED_SESSION_RETENTION_DAYS: ${REVOKED_SESSION_RETENTION_DAYS:-30}
+      AUTH_CODE_RETENTION_DAYS: ${AUTH_CODE_RETENTION_DAYS:-2}
+    command:
+      - sh
+      - -c
+      - while true; do python scripts/prune_operational_data.py; sleep 86400; done
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    logging: *default-logging
+
+volumes:
+  career_postgres:
+  career_redis:
+  caddy_data:
+  caddy_config:

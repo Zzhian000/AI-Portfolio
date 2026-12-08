@@ -187,6 +187,17 @@ export function V2SettingsPage() {
       navigate("/login", { replace: true });
     },
   });
+  const logoutAll = useMutation({
+    mutationFn: api.logoutAll,
+    onSuccess: () => {
+      queryClient.clear();
+      navigate("/login", { replace: true });
+    },
+    onError: (reason) =>
+      setError(
+        reason instanceof Error ? reason.message : "退出所有设备失败。",
+      ),
+  });
 
   const exportData = useMutation({
     mutationFn: (format: "json" | "markdown") => api.export(format),
@@ -526,11 +537,41 @@ export function V2SettingsPage() {
           <span>当前账号</span>
           <h2>{account}</h2>
           <p>{phone ? "手机号登录 / 注册" : "本地账号"}</p>
-          <button type="button" onClick={() => logout.mutate()} disabled={logout.isPending}>
-            {logout.isPending ? <LoaderCircle className="spin" size={16} /> : <LogOut size={16} />}
-            {logout.isPending ? "正在退出" : "退出登录"}
-          </button>
+          <div className="v2-settings-account__actions">
+            <button
+              type="button"
+              onClick={() => logout.mutate()}
+              disabled={logout.isPending}
+            >
+              {logout.isPending ? (
+                <LoaderCircle className="spin" size={16} />
+              ) : (
+                <LogOut size={16} />
+              )}
+              {logout.isPending ? "正在退出" : "退出登录"}
+            </button>
+            <button
+              type="button"
+              onClick={() => logoutAll.mutate()}
+              disabled={logoutAll.isPending}
+            >
+              {logoutAll.isPending ? (
+                <LoaderCircle className="spin" size={16} />
+              ) : (
+                <ShieldCheck size={16} />
+              )}
+              {logoutAll.isPending ? "正在退出所有设备" : "退出所有设备"}
+            </button>
+          </div>
           <small>退出后会保留本机数据库中的工作区数据，重新登录可继续使用。</small>
+          <a
+            className="v2-settings-feedback"
+            href="https://github.com/Zzhian000/AI-Portfolio/issues"
+            target="_blank"
+            rel="noreferrer"
+          >
+            问题反馈
+          </a>
         </aside>
       </div>
     </div>

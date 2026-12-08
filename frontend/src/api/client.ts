@@ -359,7 +359,7 @@ export const api = {
     return request<{ authenticated: boolean }>("/auth/session-status");
   },
 
-  async requestCode(phone: string): Promise<{
+  async requestCode(phone: string, termsAccepted: boolean): Promise<{
     request_id?: string;
     biz_id?: string;
     dev_code?: string;
@@ -369,7 +369,7 @@ export const api = {
   }> {
     return request("/auth/request-code", {
       method: "POST",
-      body: { phone, invite_code: "LOCAL-BETA" },
+      body: { phone, invite_code: "LOCAL-BETA", terms_accepted: termsAccepted },
     });
   },
 
@@ -384,10 +384,10 @@ export const api = {
     return request("/auth/sms-status");
   },
 
-  async verifyCode(phone: string, code: string): Promise<void> {
+  async verifyCode(phone: string, code: string, termsAccepted: boolean): Promise<void> {
     await request("/auth/verify-code", {
       method: "POST",
-      body: { phone, code },
+      body: { phone, code, terms_accepted: termsAccepted },
     });
   },
 
@@ -397,6 +397,10 @@ export const api = {
 
   async logout(): Promise<void> {
     await request("/auth/logout", { method: "POST" });
+  },
+
+  async logoutAll(): Promise<void> {
+    await request("/auth/logout-all", { method: "POST" });
   },
 
   async saveProfile(profile: Profile): Promise<Profile> {

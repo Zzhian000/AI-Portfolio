@@ -22,6 +22,7 @@ services:
       BUILTIN_LLM_BASE_URL: ${BUILTIN_LLM_BASE_URL:-https://open.bigmodel.cn/api/paas/v4}
       BUILTIN_LLM_MODEL: ${BUILTIN_LLM_MODEL:-glm-4.7-flash}
       BUILTIN_LLM_LABEL: ${BUILTIN_LLM_LABEL:-智谱 GLM-4.7-Flash}
+      SMS_PROVIDER_MODE: ${SMS_PROVIDER_MODE:-auto}
     depends_on:
       postgres:
         condition: service_healthy
@@ -38,7 +39,7 @@ services:
     depends_on:
       - api
     ports:
-      - "4173:80"
+      - "4173:8080"
 
   postgres:
     image: postgres:16-alpine

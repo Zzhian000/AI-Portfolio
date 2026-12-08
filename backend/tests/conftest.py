@@ -17,6 +17,11 @@ def client(tmp_path, monkeypatch) -> Generator[TestClient, None, None]:
     monkeypatch.setenv("LOCAL_INVITE_CODE", "LOCAL-BETA")
     monkeypatch.setenv("ALLOW_PRIVATE_MODEL_BASE_URL", "true")
     monkeypatch.setenv("TEST_BUILTIN_LLM", "false")
+    monkeypatch.setenv("ALIBABA_CLOUD_ACCESS_KEY_ID", "")
+    monkeypatch.setenv("ALIBABA_CLOUD_ACCESS_KEY_SECRET", "")
+    monkeypatch.setenv("ALIYUN_SMS_SIGN_NAME", "")
+    monkeypatch.setenv("ALIYUN_SMS_TEMPLATE_CODE", "")
+    monkeypatch.setenv("SMS_PROVIDER_MODE", "development")
     db_path = tmp_path / "test.db"
     app = create_app(f"sqlite:///{db_path.as_posix()}", testing=True)
     with TestClient(app) as test_client:

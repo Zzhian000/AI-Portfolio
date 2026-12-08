@@ -135,6 +135,34 @@
   line-height: 1.6;
 }
 
+.v2-login__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #52606d;
+  font-size: 13px;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.v2-login__consent input {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: #0b6bcb;
+  flex: 0 0 auto;
+}
+
+.v2-login__consent a {
+  color: #0b63bd;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.v2-login__consent a:hover {
+  text-decoration: underline;
+}
+
 .v2-login__error {
   color: #a52a20;
   background: #fff0ee;

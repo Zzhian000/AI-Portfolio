@@ -22,6 +22,8 @@ class SmsSendResult:
 
 
 def sms_is_configured(config: AppConfig) -> bool:
+    if getattr(config, "sms_provider_mode", "auto") in {"development", "disabled"}:
+        return False
     return bool(
         config.aliyun_access_key_id
         and config.aliyun_access_key_secret

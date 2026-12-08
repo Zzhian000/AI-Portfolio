@@ -29,6 +29,7 @@ class RequestCodeInput(ApiModel):
     email: str | None = None
     phone: str | None = None
     invite_code: str | None = None
+    terms_accepted: bool = False
 
     @field_validator("email")
     @classmethod
@@ -45,6 +46,7 @@ class VerifyCodeInput(ApiModel):
     email: str | None = None
     phone: str | None = None
     code: str = Field(min_length=4, max_length=10)
+    terms_accepted: bool = False
 
 
 class ProfileInput(ApiModel):

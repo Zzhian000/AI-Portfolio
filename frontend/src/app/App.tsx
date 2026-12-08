@@ -35,6 +35,16 @@ const V2SettingsPage = lazy(() =>
     default: module.V2SettingsPage,
   })),
 );
+const PrivacyPage = lazy(() =>
+  import("../features/legal/LegalPage").then((module) => ({
+    default: module.PrivacyPage,
+  })),
+);
+const TermsPage = lazy(() =>
+  import("../features/legal/LegalPage").then((module) => ({
+    default: module.TermsPage,
+  })),
+);
 const ProtectedRoute = lazy(() =>
   import("./auth").then((module) => ({ default: module.ProtectedRoute })),
 );
@@ -54,6 +64,8 @@ export function App() {
       <Routes>
         <Route path="/" element={<V2LoginPage />} />
         <Route path="/login" element={<V2LoginPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         <Route
           path="/app"
           element={

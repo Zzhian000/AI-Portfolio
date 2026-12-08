@@ -206,6 +206,17 @@
         }
       }
     },
+    "/api/v1/auth/logout-all": {
+      "post": {
+        "summary": "Logout All",
+        "operationId": "logout_all_api_v1_auth_logout_all_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
     "/api/v1/me": {
       "get": {
         "summary": "Me",
@@ -2581,7 +2592,8 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "binary"
+                "format": "binary",
+                "contentMediaType": "application/octet-stream"
               },
               {
                 "type": "null"
@@ -2593,7 +2605,8 @@
             "anyOf": [
               {
                 "type": "string",
-                "format": "binary"
+                "format": "binary",
+                "contentMediaType": "application/octet-stream"
               },
               {
                 "type": "null"
@@ -2635,6 +2648,7 @@
           "file": {
             "type": "string",
             "format": "binary",
+            "contentMediaType": "application/octet-stream",
             "title": "File"
           }
         },
@@ -3465,6 +3479,11 @@
               }
             ],
             "title": "Invite Code"
+          },
+          "terms_accepted": {
+            "type": "boolean",
+            "title": "Terms Accepted",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -3615,6 +3634,13 @@
           "type": {
             "type": "string",
             "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
           }
         },
         "type": "object",
@@ -3654,6 +3680,11 @@
             "maxLength": 10,
             "minLength": 4,
             "title": "Code"
+          },
+          "terms_accepted": {
+            "type": "boolean",
+            "title": "Terms Accepted",
+            "default": false
           }
         },
         "additionalProperties": false,

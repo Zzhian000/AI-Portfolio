@@ -55,6 +55,7 @@ def test_aliyun_sms_login_uses_provider_without_real_send(client, monkeypatch):
     config.aliyun_access_key_secret = "test-access-secret"
     config.aliyun_sms_sign_name = "赠送签名"
     config.aliyun_sms_template_code = "SMS_000001"
+    config.sms_provider_mode = "auto"
 
     def no_rate_limit(*_args, **_kwargs):
         return main_module.SmsRateReservation(
@@ -133,6 +134,7 @@ def test_sms_send_failure_releases_rate_reservation(client, monkeypatch):
     config.aliyun_access_key_secret = "test-access-secret"
     config.aliyun_sms_sign_name = "赠送签名"
     config.aliyun_sms_template_code = "SMS_000001"
+    config.sms_provider_mode = "auto"
     released: list[str] = []
 
     class FakeRedis:

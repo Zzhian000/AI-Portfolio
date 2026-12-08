@@ -5,11 +5,23 @@ test("root opens the single-screen phone login", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "登录或注册经问" })).toBeVisible();
   await expect(page.getByLabel("手机号码")).toBeVisible();
   await expect(page.getByLabel("验证码")).toBeVisible();
-  await expect(page.getByRole("button", { name: /登录 \/ 注册/ })).toBeVisible();
-  await expect(page.getByText(/阿里云/).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: /登录 \/ 注册/ })).toBeDisabled();
+  await page.getByRole("checkbox", { name: /我已阅读并同意/ }).check();
+  await expect(page.getByRole("button", { name: /登录 \/ 注册/ })).toBeEnabled();
+  await expect(page.getByText(/阿里云|开发环境使用本地验证码/).first()).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight),
   ).toBeLessThanOrEqual(1);
+});
+
+test("privacy policy and terms are publicly available", async ({ page }) => {
+  await page.goto("/privacy");
+  await expect(page.getByRole("heading", { name: "隐私政策" })).toBeVisible();
+  await expect(page.getByText(/智谱 API/).first()).toBeVisible();
+
+  await page.goto("/terms");
+  await expect(page.getByRole("heading", { name: "用户协议" })).toBeVisible();
+  await expect(page.getByText(/不保证录用/)).toBeVisible();
 });
 
 test("mobile login has no horizontal or vertical page scroll", async ({ page }) => {
@@ -26,6 +38,7 @@ test("phone login creates or restores a workspace and survives reload", async ({
   test.skip(testInfo.project.name !== "desktop", "Persistent session is covered once.");
   await page.goto("/login");
   await expect(page.getByRole("heading", { name: "登录或注册经问" })).toBeVisible();
+  await page.getByRole("checkbox", { name: /我已阅读并同意/ }).check();
   await page.getByLabel("手机号码").fill("13800138000");
   await page.getByRole("button", { name: "获取验证码" }).click();
   await expect(page.getByText(/本地开发验证码/)).toBeVisible();

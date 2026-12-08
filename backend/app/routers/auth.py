@@ -28,6 +28,8 @@ from ..security import (
     utcnow,
 )
 
+TERMS_VERSION = "2026-12-08"
+
 
 def build_auth_router(
     config: Any,
@@ -76,6 +78,8 @@ def build_auth_router(
             "database": "ok",
             "redis": redis_status,
             "sms_provider": "aliyun_dypns" if sms_enabled else "development",
+            "sms_configured": sms_enabled,
+            "model_configured": config.builtin_llm_enabled,
             "api_version": "v1",
         }
 
@@ -89,6 +93,12 @@ def build_auth_router(
         db: Session = Depends(get_db),
         request: Request = None,
     ):
+        if config.app_env == "production" and not payload.terms_accepted:
+            raise ApiError(
+                422,
+                "E_INPUT",
+                "请先阅读并同意用户协议和隐私政策。",
+            )
         if config.app_env in {"development", "test"}:
             if payload.invite_code and payload.invite_code != config.local_invite:
                 raise ApiError(403, "E_PERMISSION", "邀请码无效。")
@@ -139,15 +149,18 @@ def build_auth_router(
     @router.get("/api/v1/auth/sms-status")
     def sms_status():
         configured = sms_is_configured(config)
+        development_mode = config.sms_provider_mode in {"development", "disabled"}
         return {
-            "provider": "aliyun_dypns",
+            "provider": "development" if development_mode else "aliyun_dypns",
             "configured": configured,
             "access_key_configured": bool(
                 config.aliyun_access_key_id and config.aliyun_access_key_secret
             ),
             "sign_configured": bool(config.aliyun_sms_sign_name),
             "template_configured": bool(config.aliyun_sms_template_code),
-            "development_fallback": config.app_env in {"development", "test"},
+            "development_fallback": (
+                development_mode or config.app_env in {"development", "test"}
+            ),
         }
 
     @router.get("/api/v1/auth/session-status")
@@ -168,6 +181,12 @@ def build_auth_router(
 
     @router.post("/api/v1/auth/verify-code", status_code=204)
     def verify_code(payload: VerifyCodeInput, db: Session = Depends(get_db)):
+        if config.app_env == "production" and not payload.terms_accepted:
+            raise ApiError(
+                422,
+                "E_INPUT",
+                "请先阅读并同意用户协议和隐私政策。",
+            )
         email, phone = login_identifier(payload.email, payload.phone)
         if phone and sms_is_configured(config):
             try:
@@ -224,6 +243,8 @@ def build_auth_router(
                 db.flush()
                 db.add(models.Profile(workspace_id=workspace.id))
         user.last_login_at = utcnow()
+        user.terms_version = TERMS_VERSION
+        user.terms_accepted_at = user.last_login_at
         token = new_token()
         session_days = 3650 if config.app_env in {"development", "test"} else 30
         session = models.SessionToken(
@@ -312,6 +333,23 @@ def build_auth_router(
         if session:
             session.revoked_at = utcnow()
             db.commit()
+        response = Response(status_code=204)
+        response.delete_cookie(SESSION_COOKIE, path="/")
+        return response
+
+    @router.post("/api/v1/auth/logout-all", status_code=204)
+    def logout_all(
+        auth: AuthContext = Depends(get_auth),
+        db: Session = Depends(get_db),
+    ):
+        for session in db.scalars(
+            select(models.SessionToken).where(
+                models.SessionToken.user_id == auth.user_id,
+                models.SessionToken.revoked_at.is_(None),
+            )
+        ):
+            session.revoked_at = utcnow()
+        db.commit()
         response = Response(status_code=204)
         response.delete_cookie(SESSION_COOKIE, path="/")
         return response

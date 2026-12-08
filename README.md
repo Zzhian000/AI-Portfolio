@@ -1,48 +1,91 @@
-# 经问 V2.0
+# 经问 · AI 求职与模拟面试助手
 
-开源免费的 AI 求职与模拟面试助手，本地最终版。
+经问是一款开源免费的 AI 求职工具，围绕真实求职流程提供 JD 判断、简历润色、投递管理、模拟面试和项目深挖复盘。
 
-更新日期：2026-12-07。当前版本完成 17 项审计问题与 3 项收口优化的代码闭环。
+## 核心功能
 
-经问围绕一条真实使用链路工作：
+### JD 判断与简历润色
+
+- 导入 PDF、DOCX、PPTX、图片、TXT 或 Markdown，也可以直接粘贴文本；
+- 使用中英文 OCR 读取招聘截图和扫描简历；
+- 对照目标 JD，指出简历尚未凸显的要求；
+- 在原始事实基础上调整结构和表达，不新增公司、职责、工具、数字或成果；
+- 对比原稿与润色稿，支持手动编辑；
+- 导出 PDF、PPTX、DOCX、TXT 和 Markdown；
+- 保存目标公司、岗位和材料快照，衔接到模拟面试。
+
+### AI 模拟面试
+
+- 选择已经保存的投递目标开始面试；
+- AI HR 读取当前简历、目标 JD、公司、岗位和用户提供的 Skill；
+- 阶段化面试：基础问题 → 项目深挖 → 收尾提问 → 面试总结；
+- 项目深挖前提供明确转段提示；
+- 面试结束后生成做得好的地方、可提升点和练习免责声明；
+- 支持内置智谱模型、本地规则引擎和用户自己的 OpenAI-compatible 模型。
+- 产品侧不设置用户 AI 次数上限；供应商限流时使用退避重试并明确显示降级状态。
+
+### 项目深挖
+
+- 保存模拟面试中的项目追问和对话；
+- 独立展示每个项目的深挖记录；
+- 汇总阶段表现和待提升点；
+- 帮助用户准备项目背景、个人贡献、关键决策、结果证据和复盘。
+
+### 岗位参考库
+
+- 覆盖互联网研发、产品、设计、数据、运营、新媒体、市场、销售、职能、金融、电商、教育、医疗、制造等常见方向；
+- 支持行业筛选、岗位搜索、能力关键词和岗位说明；
+- 岗位目录为参考分类，不代表实时收录市场全部岗位。
+
+### 账号与数据管理
+
+- 手机号验证码登录和注册使用同一入口；
+- 支持浅色、深色和跟随系统；
+- 支持 OpenAI-compatible 模型接口；
+- 支持导出完整工作区 JSON/Markdown；
+- 支持二次确认后删除工作区数据；
+- 提供隐私政策和用户协议。
+
+## 技术架构
 
 ```text
-手机号登录/注册
-→ JD判断与安全简历润色
-→ 保存投递目标
-→ 分阶段模拟面试
-→ 项目深挖
-→ 面试总结与复盘
+React + Vite SPA
+        │
+        ▼
+FastAPI + 算法规则与模型 Provider
+        │
+        ├── PostgreSQL
+        ├── Redis
+        ├── 智谱 GLM API
+        └── 阿里云号码认证短信
 ```
 
-产品只做五个业务入口：首页、JD判断、模拟面试、项目深挖、更多岗位查询。设置与退出登录集中在用户头像菜单。
+主要技术：
 
-## 本地启动
+- React 19、TypeScript、Vite、TanStack Query
+- FastAPI、SQLAlchemy、Pydantic、Alembic
+- PostgreSQL 16、Redis 7
+- Tesseract OCR、pdf/docx/pptx 解析、ReportLab
+- Docker Compose
 
-前置环境：
+## 本地运行
 
-- Windows PowerShell
-- Docker Desktop（推荐）或 Python 3.12 + Node.js 20+
+环境要求：
 
-### Docker 本地最终版
-
-```powershell
-.\scripts\docker-up.ps1
-```
-
-入口：
-
-- Web：`http://127.0.0.1:4173`
-- Swagger：`http://127.0.0.1:8000/docs`
-- 健康检查：`http://127.0.0.1:8000/api/v1/health/ready`
-
-手动构建：
+- Docker Desktop
+- Windows PowerShell，或 Linux/macOS shell
 
 ```powershell
 docker compose -f infra/docker-compose.yml up -d --build
 ```
 
-### 开发模式
+访问：
+
+- Web：`http://127.0.0.1:4173`
+- API 文档：`http://127.0.0.1:8000/docs`
+- 健康检查：`http://127.0.0.1:8000/api/v1/health/ready`
+
+开发模式：
 
 ```powershell
 .\scripts\dev.ps1
@@ -50,167 +93,79 @@ docker compose -f infra/docker-compose.yml up -d --build
 
 开发入口：`http://127.0.0.1:5173`
 
-开发/测试环境验证码：`246810`。本机可使用“本机快速进入”，Cookie 有效期 3650 天；没有配置短信供应商时，产品不会声称已发送真实短信。
+## 环境变量
 
-## 当前功能
+复制示例文件：
 
-### 登录与首页
+```powershell
+Copy-Item .env.example .env
+```
 
-- 手机号验证码登录/注册同表单，未注册自动建号；
-- 阿里云号码认证 AccessKey 已接入后端，使用 `alibabacloud_dypnsapi20170525`；
-- 赠送签名“恒创联众”与登录/注册模板 `100001` 已写入 `.env`，验证码由阿里云生成和核验；
-- 同一手机号发送频率由 Redis 在服务端强制限制为 60 秒一次；
-- 单屏登录，背景功能卡低亮缓慢浮动；
-- 首页上部为 JD判断、模拟面试、项目深挖三个入口；
-- 首页下部为热门岗位、搜索和岗位说明；
-- 默认展开左侧五入口导航，可折叠并持久化。
-
-### JD判断
-
-- 上传简历和招聘信息：PDF、DOCX、PPTX、PNG、JPG/JPEG、WebP、BMP、TXT、MD；
-- 图片和扫描件使用 Tesseract OCR，失败时保留手填入口；
-- 只指出“简历尚未凸显的招聘要求”，不输出适配度或录用概率；
-- 在用户原文基础上润色，不新增未提供的公司、职责、工具、数字和成果；
-- 展示润色前后对比，支持手动编辑；
-- 导出 PDF、PPTX、DOCX、TXT、Markdown；
-- 保存目标公司到投递栏，并引导进入该公司的模拟面试。
-
-### 模拟面试
-
-- 投递公司列表支持悬停放大提亮、切换和删除；
-- AI HR 使用当前简历、目标 JD、公司、岗位和自定义 Skill；
-- 右上书签可查看本轮简历和 JD；
-- 阶段机：基础面试 → 项目深挖 → 收尾提问 → 完成；
-- 项目深挖前显示明确提示；
-- 完成后生成优点、提升和练习免责声明；
-- 不做实时提词、自动投递、自动代聊，不保证 Offer。
-
-### 项目深挖
-
-- 独立保存模拟面试中的项目深挖对话和总结；
-- 桌面按业务导航、面试记录、完整对话、AI 总结四栏展示；
-- 移动端按记录、对话、总结顺序阅读；
-- 没有记录时只显示真实空状态。
-
-### 更多岗位查询
-
-- 19 个常见行业大类、123 个岗位方向参考；
-- 支持行业切换和岗位/技能/行业搜索；
-- 页面明确说明：参考目录不代表实时收录市场全部岗位。
-
-### 设置
-
-- 浅色、深色、跟随系统，实时生效并持久化；
-- OpenAI-compatible Base URL、模型名和 API Key；
-- 连接测试、保存、删除和即时联动；
-- Key 只写不读，页面只显示是否已配置；
-- 默认使用网站内置的智谱 GLM-4.7-Flash，普通用户无需填写 Key；
-- 智谱 Key 只由后端环境变量读取，前端和 API 响应不会返回密钥；
-- 模型访问量过大时使用明确标注的本地安全备用，不冒充 GLM 成功。
-- 可导出完整工作区 JSON/Markdown，并在二次确认后删除当前工作区的 V2 与旧版用户数据。
-
-## 工程硬化
-
-- PostgreSQL 使用 Alembic `0001_baseline` 自动迁移，重复启动不会重复建表；
-- 所有 AI 请求有 90 秒前端超时与“停止等待”，失败后保留已输入内容；
-- 健康检查在启用阿里云短信时会同时检查 PostgreSQL 和 Redis；
-- 短信发送限制为同手机号 60 秒一次、同 IP 每小时 10 次、全局每日 80 次，发送失败会释放已占用额度；
-- 前端路由模块、JD、面试、深挖、岗位与设置均独立拆包，生产构建不包含服务端密钥；
-- 生产环境拒绝使用示例 `SESSION_SECRET` 和 `APP_ENCRYPTION_KEY`，部署前必须生成随机值；
-- 本地 E2E 账号可通过 `backend/scripts/cleanup_test_accounts.py` 先预览、再精确清理。
-
-## 模型模式
-
-默认模式为 `builtin`，后端调用智谱 GLM-4.7-Flash。普通用户不需要自己的 Key。
-
-配置 BYOK 后，JD 对话和模拟面试可选择用户模型；模型失败会明确报错并保留输入，不会把本地 fallback 伪装成模型成功。
-
-部署者需要在项目根目录 `.env` 中配置：
+本地开发至少需要：
 
 ```text
+DATABASE_URL=postgresql+psycopg://career:career@postgres:5432/career
+REDIS_URL=redis://redis:6379/0
+SESSION_SECRET=至少32位随机值
+APP_ENCRYPTION_KEY=至少32位随机值
 BUILTIN_LLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4
 BUILTIN_LLM_API_KEY=你的智谱Key
 BUILTIN_LLM_MODEL=glm-4.7-flash
+ALIBABA_CLOUD_ACCESS_KEY_ID=你的阿里云AccessKey ID
+ALIBABA_CLOUD_ACCESS_KEY_SECRET=你的阿里云AccessKey Secret
+ALIYUN_SMS_SIGN_NAME=赠送签名
+ALIYUN_SMS_TEMPLATE_CODE=赠送模板编号
 ```
 
-`.env` 已被 Git 和 Docker 构建上下文忽略，不会进入前端包。
+`.env` 已在 `.gitignore` 中排除，不要提交真实凭据。
 
-## 阿里云短信认证
+## 生产部署
 
-本项目使用“号码认证服务”的短信认证，而不是普通短信服务接口。
+生产编排文件：
 
 ```text
-ALIBABA_CLOUD_ACCESS_KEY_ID=...
-ALIBABA_CLOUD_ACCESS_KEY_SECRET=...
-ALIYUN_SMS_SIGN_NAME=控制台赠送签名名称
-ALIYUN_SMS_TEMPLATE_CODE=控制台赠送模板编号
-ALIYUN_SMS_ENDPOINT=dypnsapi.aliyuncs.com
-ALIYUN_SMS_COUNTRY_CODE=cn
-ALIYUN_SMS_RATE_SECONDS=60
+infra/docker-compose.prod.yml
 ```
 
-当前 AccessKey、赠送签名和登录/注册模板均已配置，`sms-status` 返回 `configured=true`。为避免消耗免费额度，本轮没有执行真实短信发送，首次真实收码由用户亲自验证。
-
-## 项目结构
+生产配置示例：
 
 ```text
-01_竞品调研/
-02_PRD/
-03_SSD/
-04_Harness/
-05_行业库/
-06_本地部署/
-backend/              FastAPI + SQLAlchemy
-frontend/             React 19 + Vite SPA
-packages/algorithm/   算法合同、规则与 Provider
-infra/                Docker Compose
-scripts/              启动、测试、OpenAPI 导出
+.env.production.example
 ```
 
-## 自动化验证
+启动前需要准备：
 
-```powershell
-# 后端
-cd backend
-.\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\python.exe -m ruff check .
+- 一个 HTTPS 域名；
+- 数据库、Redis、备份目录；
+- 智谱和阿里云生产凭据；
+- 至少 32 字符的独立应用密钥。
 
-# 前端
-cd ..\frontend
-npm run typecheck
-npm test
-npm run build
-$env:PLAYWRIGHT_BASE_URL = "http://127.0.0.1:4173"
-npm run test:e2e
-```
+详细步骤见 [infra/README.prod.md](infra/README.prod.md)。
 
-当前真实结果：
+## 数据与隐私
 
-- 后端：21 passed、1 个真实模型可选测试默认跳过，Ruff 通过；
-- 算法：47 passed，Ruff 通过；
-- 行业库：1700 checks；
-- 前端：2 个测试文件、3 个测试通过，TypeScript 和生产构建通过；
-- 容器 E2E：7 passed、3 个按项目设计跳过；
-- 桌面与 390px 移动端无横向溢出；
-- Docker 四容器运行，API ready，PostgreSQL 迁移版本为 `0001_baseline`；
-- 测试账号精确清理后，已知 E2E 账号数和孤儿工作区数均为 0。
+经问处理手机号、简历、JD、面试回答和项目材料。使用内置模型时，相关材料会发送到智谱 API；验证码由阿里云号码认证服务处理。
 
-详见 [V2.0 本地最终版测试报告](06_本地部署/05_V2.0本地最终版测试报告.md)。
+产品提供：
 
-## 产品边界
+- 登录前隐私政策和用户协议；
+- 版本化同意记录；
+- 数据导出；
+- 工作区删除；
+- API Key 加密保存；
+- 日志和埋点正文最小化；
+- 生产健康检查和数据备份脚本。
 
-- 不抓取或保存 BOSS、智联、猎聘 Cookie；
-- 不自动投递、不自动沟通、不做实时面试提词；
-- 不编造用户未提供的个人事实；
-- 不输出适配度、通过率、录用概率或 Offer 保证；
-- 不把岗位参考目录说成实时全市场数据；
-- 不把模拟数据写成真实用户反馈；
-- API Key、简历正文、JD 正文和回答正文不进入日志或埋点。
+## 项目文档
 
-## 后续阶段
+- [竞品调研](01_竞品调研/竞品调研报告.md)
+- [产品需求文档](02_PRD/产品需求文档_PRD.md)
+- [前端 SSD](03_SSD/01_前端规范驱动开发文档_SSD.md)
+- [后端 SSD](03_SSD/02_后端规范驱动开发文档_SSD.md)
+- [算法 SSD](03_SSD/03_算法规范驱动开发文档_SSD.md)
+- [Harness 方案](04_Harness/00_Harness总览.md)
+- [行业库](05_行业库/README.md)
 
-Web 主流程稳定后，再实现 MCP 只读和用户主动触发工具。公开上线前必须完成：
+## License
 
-- 在登录页做首次真实短信收码与登录验收；
-- 生成新的 `SESSION_SECRET` 与 `APP_ENCRYPTION_KEY`，并配置生产域名、HTTPS 与 Cookie；
-- 进行真实用户小范围观察测试，不把自动化测试包装为用户反馈。
+[MIT License](LICENSE)
