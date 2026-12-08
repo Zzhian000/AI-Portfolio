@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import "./legal.css";
 
 const CONTACT_URL = "https://github.com/Zzhian000/AI-Portfolio/issues";
+const CONTACT_EMAIL = "306493741+Zzhian000@users.noreply.github.com";
 
 function LegalShell({
   eyebrow,
@@ -67,6 +68,8 @@ export function PrivacyPage() {
           验证码短期有效；生产登录会话默认 30 天。账号和求职数据保存至你主动删除，
           你可以导出 JSON/Markdown，或在设置中输入 DELETE 删除工作区。
           过期验证码、已撤销会话和匿名行为事件由维护任务定期清理；求职业务数据不会因定期清理被删除。
+          删除后，生产数据库备份最多保留 14 天并随轮换到期；启用对象存储或自定义备份周期时，
+          以部署者公开的配置为准。
         </p>
       </section>
       <section>
@@ -79,7 +82,10 @@ export function PrivacyPage() {
       <section>
         <h2>6. 联系我们</h2>
         <p>
-          经问是开源项目，运营主体为项目维护者。隐私、删除协助或安全问题请通过
+          经问是开源项目，运营主体为经问开源项目维护者（个人开发者）。
+          隐私、删除协助或安全问题可发送邮件至
+          <a href={`mailto:${CONTACT_EMAIL}`}> {CONTACT_EMAIL} </a>
+          ，也可以通过
           <a href={CONTACT_URL} target="_blank" rel="noreferrer"> GitHub Issues </a>
           联系。
         </p>
@@ -128,7 +134,9 @@ export function TermsPage() {
       <section>
         <h2>6. 联系</h2>
         <p>
-          协议问题、功能反馈和删除协助请通过
+          协议问题、功能反馈和删除协助可发送邮件至
+          <a href={`mailto:${CONTACT_EMAIL}`}> {CONTACT_EMAIL} </a>
+          ，也可以通过
           <a href={CONTACT_URL} target="_blank" rel="noreferrer"> GitHub Issues </a>
           联系项目维护者。
         </p>

@@ -43,6 +43,7 @@ from .algorithm_gateway import (
     plan_questions,
     should_follow_up,
 )
+from .abuse_guard import build_abuse_guards
 from .auth_dependency import get_auth
 from .db import Base, create_engine_and_factory, get_db
 from .errors import ApiError, error_payload as _error_payload
@@ -199,6 +200,22 @@ class AppConfig:
         )
         self.aliyun_sms_global_daily_limit = int(
             os.getenv("ALIYUN_SMS_GLOBAL_DAILY_LIMIT", "80")
+        )
+        self.ai_account_in_flight_limit = max(
+            1, int(os.getenv("AI_ACCOUNT_IN_FLIGHT_LIMIT", "2"))
+        )
+        self.ai_global_in_flight_limit = max(
+            self.ai_account_in_flight_limit,
+            int(os.getenv("AI_GLOBAL_IN_FLIGHT_LIMIT", "12")),
+        )
+        self.ai_slot_ttl_seconds = max(
+            120, int(os.getenv("AI_SLOT_TTL_SECONDS", "180"))
+        )
+        self.upload_account_per_minute = max(
+            1, int(os.getenv("UPLOAD_ACCOUNT_PER_MINUTE", "10"))
+        )
+        self.upload_ip_per_minute = max(
+            1, int(os.getenv("UPLOAD_IP_PER_MINUTE", "30"))
         )
         self.sms_provider_mode = os.getenv("SMS_PROVIDER_MODE", "auto").lower()
         if self.app_env == "production":
@@ -1003,6 +1020,7 @@ def create_app(
     testing: bool = False,
 ) -> FastAPI:
     config = AppConfig(database_url)
+    config.redis_required_for_ai = not testing
     if testing and os.getenv("TEST_BUILTIN_LLM", "").lower() not in {"1", "true", "yes"}:
         config.builtin_llm_enabled = False
     engine, factory = create_engine_and_factory(config.database_url)
@@ -1029,6 +1047,12 @@ def create_app(
     app.state.engine = engine
     app.state.session_factory = factory
     app.state.testing = testing
+    ai_guard, upload_guard = build_abuse_guards(
+        config,
+        client_factory=_sms_client,
+        request_ip=_request_ip,
+        enabled=not testing,
+    )
 
     app.add_middleware(
         CORSMiddleware,
@@ -1060,7 +1084,7 @@ def create_app(
 
     @app.exception_handler(ApiError)
     async def api_error_handler(request: Request, exc: ApiError):
-        return JSONResponse(
+        response = JSONResponse(
             status_code=exc.status_code,
             content=_error_payload(
                 request,
@@ -1070,6 +1094,10 @@ def create_app(
                 details=exc.details,
             ),
         )
+        retry_after = exc.details.get("retry_after")
+        if retry_after is not None:
+            response.headers["Retry-After"] = str(max(1, int(retry_after)))
+        return response
 
     @app.exception_handler(RequestValidationError)
     async def validation_error_handler(request: Request, exc: RequestValidationError):
@@ -1113,6 +1141,7 @@ def create_app(
             project_dto=_project_dto,
             report_dto=_report_dto,
             session_dto=_session_dto,
+            ai_guard=ai_guard,
         )
     )
 
@@ -1137,7 +1166,11 @@ def create_app(
         db.refresh(resume)
         return _resume_dto(resume)
 
-    @app.post("/api/v1/resumes/import-file", status_code=201)
+    @app.post(
+        "/api/v1/resumes/import-file",
+        status_code=201,
+        dependencies=[Depends(upload_guard)],
+    )
     async def import_resume_file(
         file: UploadFile = File(...),
         auth: AuthContext = Depends(get_auth),
@@ -1304,6 +1337,8 @@ def create_app(
             create_job_revision=_create_job_revision,
             job_dto=_job_dto,
             owned_job=owned_job,
+            ai_guard=ai_guard,
+            upload_guard=upload_guard,
         )
     )
     app.include_router(
@@ -1318,6 +1353,7 @@ def create_app(
             local_interview_reply=local_interview_reply,
             local_interview_summary=local_interview_summary,
             model_interview_reply=lambda **kwargs: model_interview_reply(**kwargs),
+            ai_guard=ai_guard,
         )
     )
 
@@ -1417,7 +1453,10 @@ def create_app(
     ):
         return sync_official_listings(db, payload.source_ids)
 
-    @app.get("/api/v1/job-discovery")
+    @app.get(
+        "/api/v1/job-discovery",
+        dependencies=[Depends(ai_guard)],
+    )
     async def discovery_search(
         role_family: str | None = None,
         city: str | None = None,

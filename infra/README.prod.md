@@ -19,10 +19,13 @@ Copy-Item .env.production.example .env.production
 生成应用密钥：
 
 ```powershell
-python -c "import secrets; print(secrets.token_urlsafe(48))"
+python -c "import secrets; print('SESSION_SECRET=' + secrets.token_urlsafe(48))"
+python -c "import secrets; print('APP_ENCRYPTION_KEY=' + secrets.token_urlsafe(48))"
+python -c "import secrets; print('POSTGRES_PASSWORD=' + secrets.token_urlsafe(36))"
+python -c "import secrets; print('REDIS_PASSWORD=' + secrets.token_urlsafe(36))"
 ```
 
-`SESSION_SECRET` 与 `APP_ENCRYPTION_KEY` 必须分别生成，不能复用。
+四个密钥必须分别生成，不能复用。
 
 ## 2. 启动生产栈
 
@@ -39,7 +42,7 @@ docker compose `
 - React/Nginx：前端
 - FastAPI：后端
 - PostgreSQL：业务数据库
-- Redis：会话、验证码与短信限流
+- Redis：会话、验证码、短信限流、AI 在途并发与上传突发保护
 - migrate：启动前执行 Alembic
 - backup：每日 PostgreSQL 备份
 - maintenance：清理过期验证码、撤销会话和匿名事件
@@ -54,6 +57,18 @@ curl https://你的域名/api/v1/health/ready
 ```
 
 生产环境不公开 `/docs` 和 `/openapi.json`。
+
+AI 不设用户每日或总次数上限。以下参数只控制同时执行和短时突发，超限返回 `429` 与 `Retry-After`：
+
+```text
+AI_ACCOUNT_IN_FLIGHT_LIMIT=2
+AI_GLOBAL_IN_FLIGHT_LIMIT=12
+AI_SLOT_TTL_SECONDS=180
+UPLOAD_ACCOUNT_PER_MINUTE=10
+UPLOAD_IP_PER_MINUTE=30
+```
+
+可根据服务器容量与模型供应商并发能力调整。
 
 ## 4. 备份与恢复
 

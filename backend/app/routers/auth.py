@@ -58,7 +58,10 @@ def build_auth_router(
         db.execute(select(1))
         sms_enabled = sms_is_configured(config)
         redis_status = "not_required_local"
-        if sms_enabled:
+        redis_required = sms_enabled or getattr(
+            config, "redis_required_for_ai", False
+        )
+        if redis_required:
             try:
                 sms_client(config).ping()
                 redis_status = "ok"

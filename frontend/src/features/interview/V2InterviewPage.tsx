@@ -257,7 +257,7 @@ export function V2InterviewPage() {
       setDegradedNotice(
         conversation.degraded
           ? conversation.fallback_reason ||
-              "GLM-4.7-Flash 当前访问繁忙，本条问题已使用本地安全备用。"
+              "内置模型暂时不可用或触发供应商限流，本条问题已使用本地安全备用。"
           : null,
       );
       trackEvent("v2_interview_phase_entered", {

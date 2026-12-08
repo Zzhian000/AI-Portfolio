@@ -37,6 +37,7 @@ def build_data_router(
     project_dto: Callable[[Session, models.Project], dict[str, Any]],
     report_dto: Callable[[Session, models.Report], dict[str, Any]],
     session_dto: Callable[[Session, models.PracticeSession], dict[str, Any]],
+    ai_guard: Callable[..., Any],
 ) -> APIRouter:
     router = APIRouter()
 
@@ -152,7 +153,10 @@ def build_data_router(
             "builtin_available": config.builtin_llm_enabled,
         }
 
-    @router.post("/api/v1/settings/model/test")
+    @router.post(
+        "/api/v1/settings/model/test",
+        dependencies=[Depends(ai_guard)],
+    )
     async def test_model_config(
         payload: ModelConfigInput,
         auth: AuthContext = Depends(get_auth),

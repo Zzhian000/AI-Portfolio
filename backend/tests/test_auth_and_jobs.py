@@ -6,6 +6,8 @@ from docx import Document
 from conftest import login
 import pytest
 
+from app.errors import ApiError
+
 
 PROJECT_TEXT = """项目介绍：求职助手 Agent
 为什么做：转行求职者做过项目但讲不清个人贡献和证据
@@ -68,6 +70,22 @@ def test_production_rejects_local_session(client):
     response = client.post("/api/v1/auth/local-session")
     assert response.status_code == 403
     assert response.json()["error"]["code"] == "E_PERMISSION"
+
+
+def test_retryable_api_error_sets_retry_after_header(client):
+    def raise_retryable():
+        raise ApiError(
+            429,
+            "E_RATE_LIMIT",
+            "请稍后重试。",
+            retryable=True,
+            details={"retry_after": 37},
+        )
+
+    client.app.add_api_route("/_test/retry-after", raise_retryable, methods=["GET"])
+    response = client.get("/_test/retry-after")
+    assert response.status_code == 429
+    assert response.headers["Retry-After"] == "37"
 
 
 def test_auth_profile_and_health(client):

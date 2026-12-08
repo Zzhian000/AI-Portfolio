@@ -77,7 +77,7 @@ function modeLabel(config: ModelConfig | undefined) {
 function resultModeLabel(mode: string) {
   if (mode === "builtin") return "本次使用内置 GLM-4.7-Flash";
   if (mode === "local_rule_degraded") {
-    return "GLM-4.7-Flash 访问繁忙，本次使用本地安全备用";
+    return "内置模型暂时不可用或触发供应商限流，本次使用本地安全备用";
   }
   return mode === "byok" ? "已使用你配置的 API 模型" : "本次使用本地规则引擎";
 }
@@ -260,7 +260,7 @@ export function JDPage() {
       setNotice(
         data.degraded
           ? data.fallback_reason ||
-              "GLM-4.7-Flash 当前访问繁忙，本次已使用本地安全备用。"
+              "内置模型暂时不可用或触发供应商限流，本次已使用本地安全备用。"
           : `分析完成。${resultModeLabel(data.mode)}。请先核对事实，再保存。`,
       );
       setMessages((current) => [

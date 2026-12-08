@@ -224,6 +224,20 @@ def test_health_ready_checks_redis_when_sms_is_configured(client, monkeypatch):
     assert response.json()["redis"] == "ok"
 
 
+def test_health_ready_checks_redis_for_ai_guard(client, monkeypatch):
+    config = client.app.state.config
+    config.redis_required_for_ai = True
+
+    class FailingRedis:
+        def ping(self):
+            raise main_module.redis.ConnectionError("down")
+
+    monkeypatch.setattr(main_module, "_sms_client", lambda _config: FailingRedis())
+    response = client.get("/api/v1/health/ready")
+    assert response.status_code == 503
+    assert response.json()["redis"] == "error"
+
+
 def test_builtin_model_is_default_and_used_for_jd(client, monkeypatch):
     login(client, "builtin@example.com")
     config = client.app.state.config

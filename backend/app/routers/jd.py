@@ -35,6 +35,8 @@ def build_jd_router(
     create_job_revision: Callable[[Session, models.Job, str], Any],
     job_dto: Callable[..., dict[str, Any]],
     owned_job: Callable[[Session, str, str], models.Job],
+    ai_guard: Callable[..., Any],
+    upload_guard: Callable[..., Any],
 ) -> APIRouter:
     router = APIRouter()
 
@@ -46,7 +48,11 @@ def build_jd_router(
             raise ApiError(404, "E_NOT_FOUND", "简历润色记录不存在。")
         return item
 
-    @router.post("/api/v1/jd-assistant/analyze", status_code=201)
+    @router.post(
+        "/api/v1/jd-assistant/analyze",
+        status_code=201,
+        dependencies=[Depends(upload_guard), Depends(ai_guard)],
+    )
     async def analyze_resume_for_job(
         resume_file: UploadFile | None = File(default=None),
         job_file: UploadFile | None = File(default=None),
@@ -102,7 +108,7 @@ def build_jd_router(
                 if runtime_mode == "builtin":
                     runtime_mode = "local_rule_degraded"
                     fallback_reason = (
-                        "GLM-4.7-Flash 当前访问量过大，已使用本地安全规则完成本次分析。"
+                        "内置模型暂时不可用或触发供应商限流，已使用本地安全规则完成本次分析。"
                     )
                 else:
                     raise ApiError(
@@ -157,7 +163,10 @@ def build_jd_router(
             "status": item.status,
         }
 
-    @router.post("/api/v1/jd-assistant/{polish_id}/chat")
+    @router.post(
+        "/api/v1/jd-assistant/{polish_id}/chat",
+        dependencies=[Depends(ai_guard)],
+    )
     async def chat_with_resume_assistant(
         polish_id: str,
         payload: JdChatInput,
@@ -188,7 +197,7 @@ def build_jd_router(
                 if runtime_mode == "builtin":
                     runtime_mode = "local_rule_degraded"
                     fallback_reason = (
-                        "GLM-4.7-Flash 当前访问量过大，本条已使用本地安全备用回复。"
+                        "内置模型暂时不可用或触发供应商限流，本条已使用本地安全备用回复。"
                     )
                 else:
                     raise ApiError(

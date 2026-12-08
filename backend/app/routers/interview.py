@@ -26,6 +26,7 @@ def build_interview_router(
     local_interview_reply: Callable[..., tuple[str, str]],
     local_interview_summary: Callable[..., dict[str, Any]],
     model_interview_reply: Callable[..., Any],
+    ai_guard: Callable[..., Any],
 ) -> APIRouter:
     router = APIRouter()
 
@@ -62,7 +63,11 @@ def build_interview_router(
             "updated_at": iso(item.updated_at),
         }
 
-    @router.post("/api/v1/interviews", status_code=201)
+    @router.post(
+        "/api/v1/interviews",
+        status_code=201,
+        dependencies=[Depends(ai_guard)],
+    )
     async def create_interview(
         payload: InterviewCreateInput,
         auth: AuthContext = Depends(get_auth),
@@ -107,7 +112,7 @@ def build_interview_router(
                 if runtime_mode == "builtin":
                     runtime_mode = "local_rule_degraded"
                     fallback_reason = (
-                        "GLM-4.7-Flash 当前访问量过大，首条面试问题已使用本地安全备用。"
+                        "内置模型暂时不可用或触发供应商限流，首条面试问题已使用本地安全备用。"
                     )
                 else:
                     raise ApiError(
@@ -196,7 +201,10 @@ def build_interview_router(
         item = owned_interview(db, auth.workspace_id, interview_id)
         return interview_dto(db, item)
 
-    @router.post("/api/v1/interviews/{interview_id}/messages")
+    @router.post(
+        "/api/v1/interviews/{interview_id}/messages",
+        dependencies=[Depends(ai_guard)],
+    )
     async def send_interview_message(
         interview_id: str,
         payload: InterviewMessageInput,
@@ -268,7 +276,7 @@ def build_interview_router(
                 if runtime_mode == "builtin":
                     runtime_mode = "local_rule_degraded"
                     fallback_reason = (
-                        "GLM-4.7-Flash 当前访问量过大，本次面试问题已使用本地安全备用。"
+                        "内置模型暂时不可用或触发供应商限流，本次面试问题已使用本地安全备用。"
                     )
                 else:
                     raise ApiError(

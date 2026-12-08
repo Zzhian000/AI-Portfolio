@@ -18,6 +18,10 @@ test("privacy policy and terms are publicly available", async ({ page }) => {
   await page.goto("/privacy");
   await expect(page.getByRole("heading", { name: "隐私政策" })).toBeVisible();
   await expect(page.getByText(/智谱 API/).first()).toBeVisible();
+  await expect(page.getByText(/最多保留 14 天/)).toBeVisible();
+  await expect(
+    page.getByText("306493741+Zzhian000@users.noreply.github.com").first(),
+  ).toBeVisible();
 
   await page.goto("/terms");
   await expect(page.getByRole("heading", { name: "用户协议" })).toBeVisible();
