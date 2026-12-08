@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "原创面试问题模板",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "questions"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question_id",
+          "family_id",
+          "role_ids",
+          "competency_ids",
+          "intent",
+          "question_type",
+          "difficulty",
+          "question_text",
+          "followups",
+          "scoring_focus",
+          "forbidden_assumptions",
+          "provenance",
+          "source_refs"
+        ],
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "pattern": "^Q-(PROD|OPS|MEDIA)-[A-Z0-9-]+$"
+          },
+          "family_id": {
+            "type": "string",
+            "enum": ["product", "operations", "new_media"]
+          },
+          "role_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^ROLE-[A-Z0-9-]+$"
+            }
+          },
+          "competency_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^(PROD|OPS|MEDIA)-[A-Z0-9-]+$"
+            }
+          },
+          "intent": {
+            "type": "string",
+            "enum": [
+              "context_and_goal",
+              "personal_contribution",
+              "decision_and_tradeoff",
+              "user_research",
+              "requirement_definition",
+              "execution_and_collaboration",
+              "metric_and_result",
+              "role_knowledge",
+              "reflection_and_transfer"
+            ]
+          },
+          "question_type": {
+            "type": "string",
+            "enum": ["behavioral", "project_deep_dive", "scenario", "knowledge_application"]
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": ["basic", "intermediate", "advanced"]
+          },
+          "question_text": {
+            "type": "string",
+            "minLength": 10
+          },
+          "followups": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["trigger", "question_text"],
+              "properties": {
+                "trigger": {
+                  "type": "string",
+                  "enum": [
+                    "vague_answer",
+                    "missing_evidence",
+                    "missing_tradeoff",
+                    "missing_metric",
+                    "claimed_team_outcome",
+                    "needs_counterexample"
+                  ]
+                },
+                "question_text": {
+                  "type": "string",
+                  "minLength": 8
+                }
+              }
+            }
+          },
+          "scoring_focus": {
+            "type": "array",
+            "minItems": 2,
+            "items": {"type": "string"}
+          },
+          "forbidden_assumptions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string"}
+          },
+          "provenance": {
+            "const": "original_practice_prompt"
+          },
+          "source_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^SRC-[A-Z0-9-]+$"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

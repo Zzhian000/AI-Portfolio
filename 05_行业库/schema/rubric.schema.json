@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "回答评分锚点",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "rubrics"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "rubrics": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rubric_id",
+          "name",
+          "scopes",
+          "definition",
+          "anchors",
+          "evidence_rules",
+          "confidence_rules",
+          "red_flags",
+          "source_refs"
+        ],
+        "properties": {
+          "rubric_id": {
+            "type": "string",
+            "pattern": "^RUB-[A-Z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": ["job_matching", "project_deep_dive", "mock_interview"]
+            }
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 10
+          },
+          "anchors": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["score", "description"],
+              "properties": {
+                "score": {
+                  "type": "integer",
+                  "enum": [1, 3, 5]
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 15
+                }
+              }
+            }
+          },
+          "evidence_rules": {
+            "type": "array",
+            "minItems": 2,
+            "items": {"type": "string"}
+          },
+          "confidence_rules": {
+            "type": "array",
+            "minItems": 2,
+            "items": {"type": "string"}
+          },
+          "red_flags": {
+            "type": "array",
+            "minItems": 2,
+            "items": {"type": "string"}
+          },
+          "source_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^SRC-[A-Z0-9-]+$"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-02",
+  "rubrics": [
+    {
+      "rubric_id": "RUB-CONTEXT-GOAL",
+      "name": "背景与目标清晰度",
+      "scopes": ["project_deep_dive", "mock_interview"],
+      "definition": "回答能否让听者理解用户、场景、问题、目标和非目标，而不是先堆功能名词。",
+      "anchors": [
+        {"score":1,"description": "只描述做了哪个功能，无法说清用户、问题和为什么值得做。"},
+        {"score":3,"description": "能说清主要场景和目标，但非目标、约束或问题依据不完整。"},
+        {"score":5,"description": "用具体用户与场景界定问题，说明目标、非目标、约束和依据，且能区分现象与根因假设。"}
+      ],
+      "evidence_rules": ["项目材料中的背景、目标、用户或访谈片段可作为证据。", "没有用户材料时只能评价表达完整性，置信度不得为高。"],
+      "confidence_rules": ["有原始材料和用户确认时为高。", "只有口头叙述且无法定位原始材料时最多为中。"],
+      "red_flags": ["用行业趋势替代具体问题", "先给方案再反推用户需求"],
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "rubric_id": "RUB-PERSONAL-CONTRIBUTION",
+      "name": "个人贡献边界",
+      "scopes": ["project_deep_dive", "mock_interview"],
+      "definition": "回答能否区分个人动作、共同成果和他人贡献，并给出可验证交付物。",
+      "anchors": [
+        {"score":1,"description": "多次使用“我们完成”，无法指出本人决定、动作或交付物。"},
+        {"score":3,"description": "能指出本人负责的部分，但交付物或决策权限仍不够清楚。"},
+        {"score":5,"description": "明确本人做过的决定、交付物、协作动作和边界，同时如实说明团队或他人的贡献。"}
+      ],
+      "evidence_rules": ["PRD、原型、测试记录、版本历史或任务分工可以支持个人贡献。", "团队成果只有在补充本人动作后才能计入个人能力。"],
+      "confidence_rules": ["有可定位交付物且与叙述一致时可为高。", "只有口头自述且无任何产物线索时最多为中。"],
+      "red_flags": ["把团队业绩全部归为个人", "用“负责”替代具体动作"],
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "rubric_id": "RUB-DECISION-TRADEOFF",
+      "name": "决策与取舍",
+      "scopes": ["project_deep_dive", "mock_interview"],
+      "definition": "回答能否说明替代方案、约束、判断依据、风险和被放弃选项的代价。",
+      "anchors": [
+        {"score":1,"description": "只给最终方案，不能说出替代选项或判断依据。"},
+        {"score":3,"description": "能说出至少一个替代方案和部分取舍，但约束、风险或决策主体不清。"},
+        {"score":5,"description": "清楚比较至少两个方案，说明用户、技术、成本、风险或时间约束，并交代谁拍板和最终依据。"}
+      ],
+      "evidence_rules": ["方案对比、评审记录、原型版本或决策文档可支持判断。", "事后编造的取舍不得作为强证据。"],
+      "confidence_rules": ["材料与回答相互印证时为高。", "只有结果没有过程材料时为低或中。"],
+      "red_flags": ["把唯一方案说成经过充分比较", "只做事后合理化"],
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "rubric_id": "RUB-EVIDENCE-RESULT",
+      "name": "证据与结果",
+      "scopes": ["job_matching", "project_deep_dive", "mock_interview"],
+      "definition": "回答中的数字、用户反馈和结果是否有来源，是否区分已验证结果、待确认声明与缺失信息。",
+      "anchors": [
+        {"score":1,"description": "出现无来源数字、公司或成果，或把未验证信息说成事实。"},
+        {"score":3,"description": "结果表述基本克制，但来源、口径、观察周期或样本限制不完整。"},
+        {"score":5,"description": "每个关键结果都说明来源和口径，没有数据时明确说缺失，并区分事实、推断和个人声明。"}
+      ],
+      "evidence_rules": ["数字必须在用户简历、项目材料或回答前文出现。", "没有数据时，过程产物和用户反馈可以作为较弱证据，但不能冒充业务结果。"],
+      "confidence_rules": ["有原始来源和口径时为高。", "结果仅来自记忆或二手转述时最多为低或中。"],
+      "red_flags": ["编造百分比、用户量、收入或增长率", "把 AI 推断反过来当作事实来源"],
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "rubric_id": "RUB-ROLE-COMPETENCY",
+      "name": "岗位能力贴合度",
+      "scopes": ["job_matching", "mock_interview"],
+      "definition": "回答是否覆盖目标岗位的关键能力，并用具体行为而不仅是关键词证明能力。",
+      "anchors": [
+        {"score":1,"description": "只重复岗位术语，没有相关项目行为或具体判断。"},
+        {"score":3,"description": "覆盖部分关键能力，有行为例子，但深度或与目标岗位的相关性不足。"},
+        {"score":5,"description": "针对目标岗位的核心能力给出相关、具体、可追问的行为证据，并识别尚未证明的能力缺口。"}
+      ],
+      "evidence_rules": ["岗位要求必须来自用户导入 JD 或已核验行业库。", "能力匹配不等于录用预测，也不得把行业常见要求自动写成用户已满足。"],
+      "confidence_rules": ["JD 明确且有用户证据时为高。", "岗位族推断或 JD 信息不完整时最多为中。"],
+      "red_flags": ["关键词相同就判为匹配", "用企业标准替代用户实际 JD"],
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK", "SRC-TENCENT-CAREERS-PUBLIC"]
+    },
+    {
+      "rubric_id": "RUB-PROBLEM-SOLVING",
+      "name": "问题拆解与解决",
+      "scopes": ["project_deep_dive", "mock_interview"],
+      "definition": "回答能否把复杂问题拆成可验证部分，定位原因、选择动作并检查副作用。",
+      "anchors": [
+        {"score":1,"description": "直接给结论或动作，没有拆解问题、原因假设或验证方法。"},
+        {"score":3,"description": "能拆出主要问题和行动，但原因验证、替代解释或副作用考虑不足。"},
+        {"score":5,"description": "形成问题—假设—证据—行动—结果/副作用的闭环，并能说明哪些仍是未解问题。"}
+      ],
+      "evidence_rules": ["数据口径、实验记录、用户反馈或复盘可以支持问题解决过程。", "没有业务数据时，仍可评价假设和验证设计是否清楚。"],
+      "confidence_rules": ["有完整过程和结果证据时为高。", "只讲结果、没有过程时为低。"],
+      "red_flags": ["只报成功结果", "把相关变化直接解释为因果"],
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "rubric_id": "RUB-COMMUNICATION",
+      "name": "表达结构与可追问性",
+      "scopes": ["project_deep_dive", "mock_interview"],
+      "definition": "回答是否结构清楚、重点明确、术语解释适当，并保留可供追问的具体细节。",
+      "anchors": [
+        {"score":1,"description": "信息跳跃或堆砌术语，听者无法复述问题、行动和结果。"},
+        {"score":3,"description": "总体可理解，但主次、时间线或关键概念仍需追问才能澄清。"},
+        {"score":5,"description": "按情境、任务、行动、结果或问题、判断、验证清楚展开，关键术语能被解释，且有具体细节支撑追问。"}
+      ],
+      "evidence_rules": ["评价回答本身，不因用户未使用某个固定模板扣分。", "术语使用必须与上下文一致，不能只靠缩写显得专业。"],
+      "confidence_rules": ["有完整回答文本时可直接评价。", "文本过短或转写不完整时降低置信度。"],
+      "red_flags": ["背标准答案但没有本人细节", "用大量抽象词掩盖事实缺失"],
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC"]
+    },
+    {
+      "rubric_id": "RUB-REFLECTION",
+      "name": "复盘与迁移",
+      "scopes": ["project_deep_dive", "mock_interview"],
+      "definition": "回答能否识别失败、修正假设、解释原因，并把经验迁移到下一次任务。",
+      "anchors": [
+        {"score":1,"description": "没有不足或失败，或把问题全部归因于外部，没有下一步变化。"},
+        {"score":3,"description": "能承认一个不足并提出修改，但因果分析和迁移条件不充分。"},
+        {"score":5,"description": "能说明错误假设、反证、责任边界和具体修改，并指出经验在什么条件下可复用或不可复用。"}
+      ],
+      "evidence_rules": ["版本变化、失败记录、用户反馈或下一轮行动可以支持复盘。", "“以后会注意”不算可验证的迁移。"],
+      "confidence_rules": ["有前后版本或行动证据时为高。", "只有口头反思时为低或中。"],
+      "red_flags": ["把所有失败美化成成功经验", "只写以后优化，没有具体变化"],
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC"]
+    }
+  ]
+}
+

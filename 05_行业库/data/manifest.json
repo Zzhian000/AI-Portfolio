@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "library_version": "1.1.0",
+  "generated_at": "2026-12-03",
+  "review_status": "verified",
+  "supported_families": ["product", "operations", "new_media"],
+  "counts": {
+    "sources": 7,
+    "families": 3,
+    "roles": 9,
+    "competencies": 27,
+    "terms": 64,
+    "jd_samples": 34,
+    "questions": 30,
+    "rubrics": 8,
+    "role_categories": 12
+  },
+  "primary_files": [
+    "sources.json",
+    "job-families.json",
+    "competencies.json",
+    "term-aliases.json",
+    "jd-samples.jsonl",
+    "question-templates.json",
+    "rubrics.json",
+    "role-categories.json"
+  ],
+  "derived_files": ["rag-chunks.jsonl"],
+  "jd_snapshot_sha256": "5AEF9D72B3576156538405D782CEF4FE38F1397E3C5E9D02D173E8EC7BCDA6B0",
+  "validation_command": "python 05_行业库/scripts/validate_industry_library.py",
+  "known_limitations": [
+    "首版是小型种子库，不代表完整招聘市场统计。",
+    "企业 JD 保存受控短摘录和官方链接，不主张拥有企业招聘文案版权。",
+    "运营与新媒体引用国家职业标准作为能力骨架；产品经理没有单一对应的国家级职业标准。",
+    "原创问题与评分为项目编辑框架，不是企业真实面试材料或录用预测。",
+    "首版不生成薪资带，只允许保存官方 JD 明确披露的薪资文本。",
+    "首版不建立职级、年限与薪资带宽的固定映射。",
+    "JD 样本以社招为主，包含 2 条实习样本，不包含正式校招批次。"
+  ]
+}
+

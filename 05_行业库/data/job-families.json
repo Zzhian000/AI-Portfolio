@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-02",
+  "families": [
+    {
+      "family_id": "product",
+      "name": "产品",
+      "aliases": ["产品经理", "产品策划", "互联网产品", "产品设计"],
+      "definition": "识别用户与业务问题，定义产品方案、交互和指标，并协同研发、设计、算法等角色推动上线与迭代。",
+      "scope_note": "覆盖 AI/Agent、平台/工具和增长产品方向；不把“产品经理”与“产品运营”视为同一角色。",
+      "competency_ids": [
+        "PROD-PROBLEM-DISCOVERY",
+        "PROD-USER-RESEARCH",
+        "PROD-REQUIREMENT-PRD",
+        "PROD-SOLUTION-FLOW",
+        "PROD-DATA-METRICS",
+        "PROD-AI-CAPABILITY",
+        "PROD-EXECUTION-COLLAB",
+        "PROD-EXPERIMENT-ITERATION",
+        "PROD-RISK-COMPLIANCE"
+      ],
+      "source_refs": [
+        "SRC-TENCENT-CAREERS-PUBLIC",
+        "SRC-PROJECT-COMPETENCY-FRAMEWORK"
+      ],
+      "roles": [
+        {
+          "role_id": "ROLE-PROD-AI",
+          "name": "AI/Agent 产品经理",
+          "aliases": ["AI产品经理", "大模型产品经理", "Agent产品经理", "策略产品经理"],
+          "role_scope": "将 LLM、RAG、工具调用或 Agent 工作流转化为可解释、可评测的产品体验。",
+          "competency_weights": [
+            {"competency_id": "PROD-PROBLEM-DISCOVERY", "weight": 15},
+            {"competency_id": "PROD-USER-RESEARCH", "weight": 10},
+            {"competency_id": "PROD-REQUIREMENT-PRD", "weight": 15},
+            {"competency_id": "PROD-SOLUTION-FLOW", "weight": 15},
+            {"competency_id": "PROD-DATA-METRICS", "weight": 10},
+            {"competency_id": "PROD-AI-CAPABILITY", "weight": 15},
+            {"competency_id": "PROD-EXECUTION-COLLAB", "weight": 10},
+            {"competency_id": "PROD-EXPERIMENT-ITERATION", "weight": 5},
+            {"competency_id": "PROD-RISK-COMPLIANCE", "weight": 5}
+          ],
+          "example_jd_ids": ["JD-TX-2113112723431796736", "JD-TX-2126318607322497024", "JD-TX-2123589033367093248"],
+          "source_refs": ["SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+        },
+        {
+          "role_id": "ROLE-PROD-PLATFORM",
+          "name": "平台/工具产品经理",
+          "aliases": ["产品策划", "平台产品经理", "工具产品经理", "B端产品经理"],
+          "role_scope": "围绕复杂业务或工具场景定义流程、功能、接口与版本，兼顾可用性、稳定性和交付。",
+          "competency_weights": [
+            {"competency_id": "PROD-PROBLEM-DISCOVERY", "weight": 10},
+            {"competency_id": "PROD-USER-RESEARCH", "weight": 10},
+            {"competency_id": "PROD-REQUIREMENT-PRD", "weight": 15},
+            {"competency_id": "PROD-SOLUTION-FLOW", "weight": 15},
+            {"competency_id": "PROD-DATA-METRICS", "weight": 15},
+            {"competency_id": "PROD-AI-CAPABILITY", "weight": 5},
+            {"competency_id": "PROD-EXECUTION-COLLAB", "weight": 15},
+            {"competency_id": "PROD-EXPERIMENT-ITERATION", "weight": 10},
+            {"competency_id": "PROD-RISK-COMPLIANCE", "weight": 5}
+          ],
+          "example_jd_ids": ["JD-TX-2112090169803976704", "JD-TX-2097506497650147328", "JD-TX-1994013057063473152", "JD-TX-2013806539382611968"],
+          "source_refs": ["SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+        },
+        {
+          "role_id": "ROLE-PROD-GROWTH",
+          "name": "增长产品经理",
+          "aliases": ["用户增长产品经理", "增长产品", "商业化产品经理"],
+          "role_scope": "围绕获客、转化、留存或商业化设计产品机制，用指标和实验验证效果。",
+          "competency_weights": [
+            {"competency_id": "PROD-PROBLEM-DISCOVERY", "weight": 15},
+            {"competency_id": "PROD-USER-RESEARCH", "weight": 15},
+            {"competency_id": "PROD-REQUIREMENT-PRD", "weight": 10},
+            {"competency_id": "PROD-SOLUTION-FLOW", "weight": 10},
+            {"competency_id": "PROD-DATA-METRICS", "weight": 15},
+            {"competency_id": "PROD-AI-CAPABILITY", "weight": 5},
+            {"competency_id": "PROD-EXECUTION-COLLAB", "weight": 10},
+            {"competency_id": "PROD-EXPERIMENT-ITERATION", "weight": 15},
+            {"competency_id": "PROD-RISK-COMPLIANCE", "weight": 5}
+          ],
+          "example_jd_ids": ["JD-TX-2089943379306786816"],
+          "source_refs": ["SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+        }
+      ]
+    },
+    {
+      "family_id": "operations",
+      "name": "运营",
+      "aliases": ["互联网运营", "产品运营", "用户运营", "增长运营"],
+      "definition": "理解用户和平台机制，通过内容、活动、策略、社区和数据复盘推动用户增长、活跃、留存或转化。",
+      "scope_note": "覆盖增长、平台/商业化和社区生态运营；内容创作流程归入新媒体岗位族，避免两个岗位族重叠不清。",
+      "competency_ids": [
+        "OPS-MARKET-PLATFORM",
+        "OPS-USER-INSIGHT",
+        "OPS-CONTENT-ACTIVITY",
+        "OPS-GROWTH-FUNNEL",
+        "OPS-DATA-ANALYSIS",
+        "OPS-EXPERIMENT-REVIEW",
+        "OPS-COMMUNITY-ECOSYSTEM",
+        "OPS-PROJECT-COLLAB",
+        "OPS-RISK-COMPLIANCE"
+      ],
+      "source_refs": [
+        "SRC-MOHRSS-INTERNET-MARKETING-2021",
+        "SRC-MOHRSS-MEDIA-OPERATOR-2023",
+        "SRC-TENCENT-CAREERS-PUBLIC",
+        "SRC-PROJECT-COMPETENCY-FRAMEWORK"
+      ],
+      "roles": [
+        {
+          "role_id": "ROLE-OPS-GROWTH",
+          "name": "用户增长运营",
+          "aliases": ["增长运营", "用户运营", "增长策略运营", "渠道运营"],
+          "role_scope": "通过用户分层、渠道、活动或策略推动拉新、激活、留存和转化。",
+          "competency_weights": [
+            {"competency_id": "OPS-MARKET-PLATFORM", "weight": 10},
+            {"competency_id": "OPS-USER-INSIGHT", "weight": 15},
+            {"competency_id": "OPS-CONTENT-ACTIVITY", "weight": 10},
+            {"competency_id": "OPS-GROWTH-FUNNEL", "weight": 20},
+            {"competency_id": "OPS-DATA-ANALYSIS", "weight": 15},
+            {"competency_id": "OPS-EXPERIMENT-REVIEW", "weight": 10},
+            {"competency_id": "OPS-COMMUNITY-ECOSYSTEM", "weight": 5},
+            {"competency_id": "OPS-PROJECT-COLLAB", "weight": 10},
+            {"competency_id": "OPS-RISK-COMPLIANCE", "weight": 5}
+          ],
+          "example_jd_ids": ["JD-TX-2116060410854682624", "JD-TX-2088167588004806656", "JD-TX-2094685242362347520", "JD-TX-2124694524616945664"],
+          "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+        },
+        {
+          "role_id": "ROLE-OPS-PLATFORM",
+          "name": "平台/商业化产品运营",
+          "aliases": ["产品运营", "平台运营", "商业化运营", "商家运营"],
+          "role_scope": "围绕平台、商家或技术产品设计运营策略，协调产品、销售和生态资源推动商业化与客户价值。",
+          "competency_weights": [
+            {"competency_id": "OPS-MARKET-PLATFORM", "weight": 10},
+            {"competency_id": "OPS-USER-INSIGHT", "weight": 10},
+            {"competency_id": "OPS-CONTENT-ACTIVITY", "weight": 10},
+            {"competency_id": "OPS-GROWTH-FUNNEL", "weight": 10},
+            {"competency_id": "OPS-DATA-ANALYSIS", "weight": 15},
+            {"competency_id": "OPS-EXPERIMENT-REVIEW", "weight": 10},
+            {"competency_id": "OPS-COMMUNITY-ECOSYSTEM", "weight": 5},
+            {"competency_id": "OPS-PROJECT-COLLAB", "weight": 20},
+            {"competency_id": "OPS-RISK-COMPLIANCE", "weight": 10}
+          ],
+          "example_jd_ids": ["JD-TX-2104460194154201088", "JD-TX-2108143707957145600", "JD-TX-2108442527588855808", "JD-TX-2118266926332555264", "JD-TX-2117546439533051904"],
+          "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+        },
+        {
+          "role_id": "ROLE-OPS-COMMUNITY",
+          "name": "社区/生态运营",
+          "aliases": ["社区运营", "创作者运营", "生态运营", "用户运营"],
+          "role_scope": "围绕用户、创作者或合作方生态设计分层、激励、内容和治理机制。",
+          "competency_weights": [
+            {"competency_id": "OPS-MARKET-PLATFORM", "weight": 5},
+            {"competency_id": "OPS-USER-INSIGHT", "weight": 15},
+            {"competency_id": "OPS-CONTENT-ACTIVITY", "weight": 15},
+            {"competency_id": "OPS-GROWTH-FUNNEL", "weight": 10},
+            {"competency_id": "OPS-DATA-ANALYSIS", "weight": 10},
+            {"competency_id": "OPS-EXPERIMENT-REVIEW", "weight": 10},
+            {"competency_id": "OPS-COMMUNITY-ECOSYSTEM", "weight": 20},
+            {"competency_id": "OPS-PROJECT-COLLAB", "weight": 10},
+            {"competency_id": "OPS-RISK-COMPLIANCE", "weight": 5}
+          ],
+          "example_jd_ids": ["JD-TX-2108167335952171008"],
+          "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+        }
+      ]
+    },
+    {
+      "family_id": "new_media",
+      "name": "新媒体",
+      "aliases": ["新媒体运营", "内容运营", "短视频运营", "账号运营"],
+      "definition": "围绕平台和用户语境完成内容策划、脚本与制作，并通过账号、分发、互动和数据复盘提升传播效果。",
+      "scope_note": "覆盖创意策划、短视频/视听运营和账号/内容运营；内容运营若主要做用户增长策略，应归入运营岗位族。",
+      "competency_ids": [
+        "MEDIA-PLATFORM-ANALYSIS",
+        "MEDIA-AUDIENCE-INSIGHT",
+        "MEDIA-CREATIVE-PLANNING",
+        "MEDIA-SCRIPT-STORYBOARD",
+        "MEDIA-PRODUCTION",
+        "MEDIA-ACCOUNT-OPERATIONS",
+        "MEDIA-DISTRIBUTION-COMMUNITY",
+        "MEDIA-DATA-OPTIMIZATION",
+        "MEDIA-COMPLIANCE-RIGHTS"
+      ],
+      "source_refs": [
+        "SRC-MOHRSS-MEDIA-OPERATOR-2023",
+        "SRC-MOHRSS-INTERNET-MARKETING-2021",
+        "SRC-TENCENT-CAREERS-PUBLIC",
+        "SRC-PROJECT-COMPETENCY-FRAMEWORK"
+      ],
+      "roles": [
+        {
+          "role_id": "ROLE-MEDIA-CREATIVE",
+          "name": "内容/创意策划",
+          "aliases": ["新媒体策划", "内容策划", "创意策划", "短视频编导"],
+          "role_scope": "从用户洞察和传播目标出发产生选题、创意、脚本和内容执行方案。",
+          "competency_weights": [
+            {"competency_id": "MEDIA-PLATFORM-ANALYSIS", "weight": 10},
+            {"competency_id": "MEDIA-AUDIENCE-INSIGHT", "weight": 15},
+            {"competency_id": "MEDIA-CREATIVE-PLANNING", "weight": 20},
+            {"competency_id": "MEDIA-SCRIPT-STORYBOARD", "weight": 15},
+            {"competency_id": "MEDIA-PRODUCTION", "weight": 10},
+            {"competency_id": "MEDIA-ACCOUNT-OPERATIONS", "weight": 10},
+            {"competency_id": "MEDIA-DISTRIBUTION-COMMUNITY", "weight": 5},
+            {"competency_id": "MEDIA-DATA-OPTIMIZATION", "weight": 10},
+            {"competency_id": "MEDIA-COMPLIANCE-RIGHTS", "weight": 5}
+          ],
+          "example_jd_ids": ["JD-TX-2120396193786937344", "JD-TX-2100406589373722624", "JD-TX-2114611533328859136"],
+          "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+        },
+        {
+          "role_id": "ROLE-MEDIA-SHORTVIDEO",
+          "name": "短视频/视听运营",
+          "aliases": ["短视频运营", "视频号运营", "视听运营", "视频内容运营"],
+          "role_scope": "围绕短视频或视频平台完成选题、脚本、制作、发布和效果优化。",
+          "competency_weights": [
+            {"competency_id": "MEDIA-PLATFORM-ANALYSIS", "weight": 10},
+            {"competency_id": "MEDIA-AUDIENCE-INSIGHT", "weight": 10},
+            {"competency_id": "MEDIA-CREATIVE-PLANNING", "weight": 15},
+            {"competency_id": "MEDIA-SCRIPT-STORYBOARD", "weight": 10},
+            {"competency_id": "MEDIA-PRODUCTION", "weight": 15},
+            {"competency_id": "MEDIA-ACCOUNT-OPERATIONS", "weight": 10},
+            {"competency_id": "MEDIA-DISTRIBUTION-COMMUNITY", "weight": 10},
+            {"competency_id": "MEDIA-DATA-OPTIMIZATION", "weight": 15},
+            {"competency_id": "MEDIA-COMPLIANCE-RIGHTS", "weight": 5}
+          ],
+          "example_jd_ids": ["JD-TX-2084898896693346304", "JD-TX-2056017579176275968", "JD-TX-2108542802131595264", "JD-TX-2046905422656471040"],
+          "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+        },
+        {
+          "role_id": "ROLE-MEDIA-ACCOUNT",
+          "name": "账号/内容生态运营",
+          "aliases": ["新媒体运营", "账号运营", "公众号运营", "创作者运营", "内容生态运营"],
+          "role_scope": "维护账号定位、内容矩阵、创作者或社区关系，并对分发和运营数据负责。",
+          "competency_weights": [
+            {"competency_id": "MEDIA-PLATFORM-ANALYSIS", "weight": 10},
+            {"competency_id": "MEDIA-AUDIENCE-INSIGHT", "weight": 10},
+            {"competency_id": "MEDIA-CREATIVE-PLANNING", "weight": 10},
+            {"competency_id": "MEDIA-SCRIPT-STORYBOARD", "weight": 10},
+            {"competency_id": "MEDIA-PRODUCTION", "weight": 5},
+            {"competency_id": "MEDIA-ACCOUNT-OPERATIONS", "weight": 20},
+            {"competency_id": "MEDIA-DISTRIBUTION-COMMUNITY", "weight": 15},
+            {"competency_id": "MEDIA-DATA-OPTIMIZATION", "weight": 15},
+            {"competency_id": "MEDIA-COMPLIANCE-RIGHTS", "weight": 5}
+          ],
+          "example_jd_ids": ["JD-TX-2089606142073417728", "JD-TX-2124707086888779776", "JD-TX-2056017278394347520"],
+          "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+        }
+      ]
+    }
+  ]
+}
+

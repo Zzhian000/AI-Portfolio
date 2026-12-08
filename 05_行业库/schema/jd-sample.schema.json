@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "企业官方 JD 快照",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "jd_id",
+    "source_id",
+    "company",
+    "title",
+    "family_id",
+    "role_id",
+    "city",
+    "employment_type",
+    "experience_text",
+    "education_text",
+    "published_at",
+    "accessed_at",
+    "responsibilities_text",
+    "requirements_text",
+    "salary_text",
+    "source_url",
+    "quality_flags",
+    "usage_note"
+  ],
+  "properties": {
+    "jd_id": {
+      "type": "string",
+      "pattern": "^JD-[A-Z0-9-]+$"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9-]+$"
+    },
+    "company": {
+      "type": "string",
+      "minLength": 2
+    },
+    "title": {
+      "type": "string",
+      "minLength": 2
+    },
+    "family_id": {
+      "type": "string",
+      "enum": ["product", "operations", "new_media"]
+    },
+    "role_id": {
+      "type": "string",
+      "pattern": "^ROLE-[A-Z0-9-]+$"
+    },
+    "city": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"}
+    },
+    "employment_type": {
+      "type": ["string", "null"],
+      "enum": ["social", "campus", "intern", "other", null]
+    },
+    "experience_text": {
+      "type": ["string", "null"]
+    },
+    "education_text": {
+      "type": ["string", "null"]
+    },
+    "published_at": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}(-[0-9]{2})?(-[0-9]{2})?$"
+    },
+    "accessed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "responsibilities_text": {
+      "type": "string",
+      "minLength": 15
+    },
+    "requirements_text": {
+      "type": "string",
+      "minLength": 15
+    },
+    "salary_text": {
+      "type": ["string", "null"]
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "official_page_verified",
+          "salary_undisclosed",
+          "experience_unspecified",
+          "education_unspecified",
+          "date_partial",
+          "short_description"
+        ]
+      }
+    },
+    "usage_note": {
+      "type": "string",
+      "minLength": 8
+    }
+  }
+}
+

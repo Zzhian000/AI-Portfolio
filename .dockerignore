@@ -1,0 +1,13 @@
+.git
+.env
+runtime
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/node_modules
+**/dist
+**/coverage
+**/test-results
+**/playwright-report
+06_本地部署

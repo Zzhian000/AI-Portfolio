@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-02",
+  "questions": [
+    {
+      "question_id": "Q-PROD-PROBLEM",
+      "family_id": "product",
+      "role_ids": ["ROLE-PROD-AI", "ROLE-PROD-PLATFORM", "ROLE-PROD-GROWTH"],
+      "competency_ids": ["PROD-PROBLEM-DISCOVERY"],
+      "intent": "context_and_goal",
+      "question_type": "project_deep_dive",
+      "difficulty": "basic",
+      "question_text": "请选一个你亲自参与的产品项目，说明当时的用户和场景、出现的具体问题，以及你为什么认为它值得解决。",
+      "followups": [
+        {"trigger":"vague_answer","question_text":"如果没有你的产品，用户现在具体会用替代方式完成什么任务？"},
+        {"trigger":"missing_evidence","question_text":"有哪些用户材料、数据或观察能证明这个问题存在？"}
+      ],
+      "scoring_focus": ["问题来源具体", "目标与非目标清楚", "区分用户现象与根因假设"],
+      "forbidden_assumptions": ["不预设用户独立负责整个产品", "不预设用户已经取得业务结果"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-TENCENT-CAREERS-PUBLIC"]
+    },
+    {
+      "question_id": "Q-PROD-CONTRIBUTION",
+      "family_id": "product",
+      "role_ids": ["ROLE-PROD-AI", "ROLE-PROD-PLATFORM", "ROLE-PROD-GROWTH"],
+      "competency_ids": ["PROD-EXECUTION-COLLAB"],
+      "intent": "personal_contribution",
+      "question_type": "project_deep_dive",
+      "difficulty": "intermediate",
+      "question_text": "请拆开一个项目的团队成果和个人贡献：你亲自做了哪些决定、交付物和协调动作？哪些部分是别人完成的？",
+      "followups": [
+        {"trigger":"claimed_team_outcome","question_text":"这个结果里哪一项可以明确归到你个人负责的交付物？"},
+        {"trigger":"missing_evidence","question_text":"你能展示哪一个文档、原型、实验或记录来证明你的实际动作？"}
+      ],
+      "scoring_focus": ["个人贡献边界", "可展示交付物", "不吞并团队成果"],
+      "forbidden_assumptions": ["不预设用户是项目负责人", "不预设用户主导研发或算法"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-TENCENT-CAREERS-PUBLIC"]
+    },
+    {
+      "question_id": "Q-PROD-RESEARCH",
+      "family_id": "product",
+      "role_ids": ["ROLE-PROD-AI", "ROLE-PROD-PLATFORM", "ROLE-PROD-GROWTH"],
+      "competency_ids": ["PROD-USER-RESEARCH"],
+      "intent": "user_research",
+      "question_type": "project_deep_dive",
+      "difficulty": "intermediate",
+      "question_text": "你做过哪一次用户研究或用户反馈分析？请说明对象、问题设计、样本限制，以及它最终改变了什么产品决定。",
+      "followups": [
+        {"trigger":"missing_evidence","question_text":"哪个具体回答或行为与你原先的判断相反？"},
+        {"trigger":"needs_counterexample","question_text":"有没有不支持你这套结论的样本？你如何处理？"}
+      ],
+      "scoring_focus": ["研究方法与限制", "洞察转决策", "不把画像当结论"],
+      "forbidden_assumptions": ["不预设用户做过正式访谈", "不预设样本具有统计代表性"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-TENCENT-CAREERS-PUBLIC"]
+    },
+    {
+      "question_id": "Q-PROD-PRD-TRADEOFF",
+      "family_id": "product",
+      "role_ids": ["ROLE-PROD-AI", "ROLE-PROD-PLATFORM", "ROLE-PROD-GROWTH"],
+      "competency_ids": ["PROD-REQUIREMENT-PRD"],
+      "intent": "decision_and_tradeoff",
+      "question_type": "project_deep_dive",
+      "difficulty": "intermediate",
+      "question_text": "请讲一个被砍、延期或缩小范围的需求。你依据什么做判断，PRD 中如何体现范围、异常和验收的变化？",
+      "followups": [
+        {"trigger":"missing_tradeoff","question_text":"如果坚持做这个需求，会牺牲哪个更重要的目标或资源？"},
+        {"trigger":"missing_evidence","question_text":"你能否指出文档里原有的范围与修改后的范围差异？"}
+      ],
+      "scoring_focus": ["优先级依据", "PRD 可执行性", "范围变化可追溯"],
+      "forbidden_assumptions": ["不预设用户有需求否决权", "不预设所有需求都有完整 PRD"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-TENCENT-CAREERS-PUBLIC"]
+    },
+    {
+      "question_id": "Q-PROD-SOLUTION-OPTIONS",
+      "family_id": "product",
+      "role_ids": ["ROLE-PROD-AI", "ROLE-PROD-PLATFORM"],
+      "competency_ids": ["PROD-SOLUTION-FLOW"],
+      "intent": "decision_and_tradeoff",
+      "question_type": "project_deep_dive",
+      "difficulty": "advanced",
+      "question_text": "请还原一个你做过的方案选择：你考虑过哪些替代方案，最终方案在用户体验、技术成本和风险上各做了什么取舍？",
+      "followups": [
+        {"trigger":"missing_tradeoff","question_text":"未采用方案的优点是什么，为什么这些优点不够重要？"},
+        {"trigger":"vague_answer","question_text":"请用主流程、状态变化和一个异常分支说明最终方案。"}
+      ],
+      "scoring_focus": ["替代方案", "约束意识", "流程与异常完整"],
+      "forbidden_assumptions": ["不预设用户有最终拍板权", "不预设方案完全由用户独立设计"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-TENCENT-CAREERS-PUBLIC"]
+    },
+    {
+      "question_id": "Q-PROD-METRICS",
+      "family_id": "product",
+      "role_ids": ["ROLE-PROD-AI", "ROLE-PROD-PLATFORM", "ROLE-PROD-GROWTH"],
+      "competency_ids": ["PROD-DATA-METRICS"],
+      "intent": "metric_and_result",
+      "question_type": "project_deep_dive",
+      "difficulty": "intermediate",
+      "question_text": "你如何判断一个产品改动是否有效？请选一个项目，说明核心指标、过程指标、数据口径和可能的副作用。",
+      "followups": [
+        {"trigger":"missing_metric","question_text":"如果没有现成数据，你用了什么可观察证据替代？"},
+        {"trigger":"needs_counterexample","question_text":"指标变好但用户体验可能变差的例子是什么？"}
+      ],
+      "scoring_focus": ["指标层级", "口径意识", "不把相关性当因果"],
+      "forbidden_assumptions": ["不预设用户有生产数据", "不要求未提供的数字"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-TENCENT-CAREERS-PUBLIC"]
+    },
+    {
+      "question_id": "Q-PROD-AI-BOUNDARY",
+      "family_id": "product",
+      "role_ids": ["ROLE-PROD-AI"],
+      "competency_ids": ["PROD-AI-CAPABILITY"],
+      "intent": "role_knowledge",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "question_text": "如果一个 AI 功能在 Demo 中表现很好，但真实用户输入经常导致错误结果，你会怎样定义能力边界、评测集和失败兜底？",
+      "followups": [
+        {"trigger":"vague_answer","question_text":"请分别说明输入校验、检索证据、输出确认和人工回退中的至少两项。"},
+        {"trigger":"missing_evidence","question_text":"你会用哪些成功与失败样例组成最小评测集？"}
+      ],
+      "scoring_focus": ["AI 能力边界", "评测与 Badcase", "用户确认和安全兜底"],
+      "forbidden_assumptions": ["不预设用户开发过模型", "不把调用 API 等同于 AI 产品经验"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-TENCENT-CAREERS-PUBLIC"]
+    },
+    {
+      "question_id": "Q-PROD-FAILURE",
+      "family_id": "product",
+      "role_ids": ["ROLE-PROD-AI", "ROLE-PROD-PLATFORM", "ROLE-PROD-GROWTH"],
+      "competency_ids": ["PROD-EXPERIMENT-ITERATION"],
+      "intent": "reflection_and_transfer",
+      "question_type": "project_deep_dive",
+      "difficulty": "intermediate",
+      "question_text": "请分享一次产品判断被反馈、数据或测试推翻的经历。你原先假设是什么，后来怎样改？",
+      "followups": [
+        {"trigger":"missing_evidence","question_text":"哪一个具体反馈或结果证明原假设不成立？"},
+        {"trigger":"vague_answer","question_text":"下一版保留了哪部分、删掉了哪部分，为什么？"}
+      ],
+      "scoring_focus": ["承认反证", "错误归因", "迭代动作具体"],
+      "forbidden_assumptions": ["不预设用户一定经历过重大失败", "不把普通执行问题包装成复盘"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-TENCENT-CAREERS-PUBLIC"]
+    },
+    {
+      "question_id": "Q-PROD-PRIVACY",
+      "family_id": "product",
+      "role_ids": ["ROLE-PROD-AI", "ROLE-PROD-PLATFORM"],
+      "competency_ids": ["PROD-RISK-COMPLIANCE"],
+      "intent": "decision_and_tradeoff",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "question_text": "一个 AI 产品为了提升效果，希望收集更多用户数据。你会怎样判断哪些数据必须收集、哪些应避免，并向用户解释？",
+      "followups": [
+        {"trigger":"missing_tradeoff","question_text":"如果不收集这项数据，产品还有哪些降级或替代方案？"},
+        {"trigger":"vague_answer","question_text":"用户拒绝授权后，具体看到什么、还能完成哪些任务？"}
+      ],
+      "scoring_focus": ["数据最小化", "授权与删除", "AI 输出风险"],
+      "forbidden_assumptions": ["不预设用户有法务支持", "不要求引用未提供的法律条文"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "question_id": "Q-PROD-EXECUTION",
+      "family_id": "product",
+      "role_ids": ["ROLE-PROD-AI", "ROLE-PROD-PLATFORM", "ROLE-PROD-GROWTH"],
+      "competency_ids": ["PROD-EXECUTION-COLLAB"],
+      "intent": "execution_and_collaboration",
+      "question_type": "behavioral",
+      "difficulty": "intermediate",
+      "question_text": "请讲一次跨角色分歧：你、设计、研发、算法或业务方对方案判断不同。你如何找出分歧根源并推进下一步？",
+      "followups": [
+        {"trigger":"missing_tradeoff","question_text":"最终是谁拍板，你贡献了哪条关键证据或选项？"},
+        {"trigger":"claimed_team_outcome","question_text":"如果项目结果不如预期，你个人会承担哪部分责任？"}
+      ],
+      "scoring_focus": ["分歧定位", "证据沟通", "职责与责任边界"],
+      "forbidden_assumptions": ["不预设用户有管理权限", "不预设冲突由用户解决"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-TENCENT-CAREERS-PUBLIC"]
+    },
+    {
+      "question_id": "Q-OPS-SEGMENT",
+      "family_id": "operations",
+      "role_ids": ["ROLE-OPS-GROWTH", "ROLE-OPS-COMMUNITY"],
+      "competency_ids": ["OPS-USER-INSIGHT"],
+      "intent": "user_research",
+      "question_type": "project_deep_dive",
+      "difficulty": "basic",
+      "question_text": "请说一次你给用户分层或分类运营的经历。你依据什么分，哪些用户被分在一起，各自得到什么不同动作？",
+      "followups": [
+        {"trigger":"vague_answer","question_text":"这两个用户群为什么不能使用同一套运营动作？"},
+        {"trigger":"missing_evidence","question_text":"你用了什么反馈或行为证据来验证分层有效？"}
+      ],
+      "scoring_focus": ["分层依据", "动作差异", "用户证据"],
+      "forbidden_assumptions": ["不预设用户有后台标签系统", "不预设样本量很大"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-OPS-FUNNEL",
+      "family_id": "operations",
+      "role_ids": ["ROLE-OPS-GROWTH", "ROLE-OPS-PLATFORM"],
+      "competency_ids": ["OPS-GROWTH-FUNNEL"],
+      "intent": "metric_and_result",
+      "question_type": "project_deep_dive",
+      "difficulty": "intermediate",
+      "question_text": "请画出一个你参与过的用户漏斗，说明每一环节、主要流失和当时优先处理的位置。",
+      "followups": [
+        {"trigger":"missing_metric","question_text":"每个环节的数据口径是什么，哪一步缺少可靠数据？"},
+        {"trigger":"needs_counterexample","question_text":"如果提升这一段会伤害另一段，你会如何权衡？"}
+      ],
+      "scoring_focus": ["漏斗结构", "瓶颈判断", "数据口径"],
+      "forbidden_assumptions": ["不预设用户有完整漏斗数据", "不要求未提供的转化数字"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-OPS-GROWTH-STRATEGY",
+      "family_id": "operations",
+      "role_ids": ["ROLE-OPS-GROWTH"],
+      "competency_ids": ["OPS-GROWTH-FUNNEL", "OPS-USER-INSIGHT"],
+      "intent": "decision_and_tradeoff",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "question_text": "一个产品新增用户不少，但几天后活跃明显下降。你会先提出哪些假设、查看哪些数据，再选择什么运营动作？",
+      "followups": [
+        {"trigger":"vague_answer","question_text":"请把“活跃下降”拆成一个可计算的口径，并说出至少两条替代解释。"},
+        {"trigger":"missing_tradeoff","question_text":"如果预算只能做一项动作，你选哪项，为什么？"}
+      ],
+      "scoring_focus": ["假设拆解", "留存口径", "行动优先级"],
+      "forbidden_assumptions": ["不预设下降原因", "不要求真实企业数据"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-OPS-ACTIVITY",
+      "family_id": "operations",
+      "role_ids": ["ROLE-OPS-GROWTH", "ROLE-OPS-PLATFORM"],
+      "competency_ids": ["OPS-CONTENT-ACTIVITY"],
+      "intent": "execution_and_collaboration",
+      "question_type": "project_deep_dive",
+      "difficulty": "intermediate",
+      "question_text": "请选一次活动运营，说明目标、参与动机、执行路径、资源约束，以及最后哪些达到目标、哪些没有。",
+      "followups": [
+        {"trigger":"missing_metric","question_text":"你用什么指标判断参与不是只领福利就走？"},
+        {"trigger":"needs_counterexample","question_text":"哪个设计可能带来短期数据但伤害长期体验？"}
+      ],
+      "scoring_focus": ["目标与机制", "执行约束", "结果解释"],
+      "forbidden_assumptions": ["不预设活动规模或预算", "不把曝光当作完整成果"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-OPS-DATA",
+      "family_id": "operations",
+      "role_ids": ["ROLE-OPS-GROWTH", "ROLE-OPS-PLATFORM", "ROLE-OPS-COMMUNITY"],
+      "competency_ids": ["OPS-DATA-ANALYSIS"],
+      "intent": "metric_and_result",
+      "question_type": "project_deep_dive",
+      "difficulty": "intermediate",
+      "question_text": "请讲一次由数据发现问题的运营复盘。数据口径是什么，你怎样排除误判，最后改了什么动作？",
+      "followups": [
+        {"trigger":"missing_metric","question_text":"换一种口径后结论会变吗，你如何检查？"},
+        {"trigger":"missing_evidence","question_text":"哪条用户反馈或行为可以解释数据变化？"}
+      ],
+      "scoring_focus": ["数据口径", "误判意识", "数据到动作"],
+      "forbidden_assumptions": ["不预设用户会 SQL", "不预设数据变化由单一原因导致"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-OPS-EXPERIMENT",
+      "family_id": "operations",
+      "role_ids": ["ROLE-OPS-GROWTH", "ROLE-OPS-PLATFORM"],
+      "competency_ids": ["OPS-EXPERIMENT-REVIEW"],
+      "intent": "reflection_and_transfer",
+      "question_type": "behavioral",
+      "difficulty": "intermediate",
+      "question_text": "请说一次运营实验或活动没有达到预期。你事先如何定义成功，结果是什么，后来怎样调整假设？",
+      "followups": [
+        {"trigger":"missing_evidence","question_text":"你如何区分方案无效、执行偏差和样本不足？"},
+        {"trigger":"vague_answer","question_text":"如果重做一次，你会保留哪一个环节，删掉哪一个？"}
+      ],
+      "scoring_focus": ["成功标准", "失败归因", "下一步变化"],
+      "forbidden_assumptions": ["不预设失败一定由个人造成", "不要求用户提供精确指标"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-OPS-COMMUNITY",
+      "family_id": "operations",
+      "role_ids": ["ROLE-OPS-COMMUNITY"],
+      "competency_ids": ["OPS-COMMUNITY-ECOSYSTEM"],
+      "intent": "decision_and_tradeoff",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "question_text": "如果社区里少数高贡献创作者要求更多资源，但普通用户感到不公平，你会怎样设计分层、激励和沟通规则？",
+      "followups": [
+        {"trigger":"missing_tradeoff","question_text":"你如何避免高贡献者绑架规则，同时不失去他们？"},
+        {"trigger":"needs_counterexample","question_text":"什么数据或反馈会证明规则失败？"}
+      ],
+      "scoring_focus": ["角色诉求", "规则公平", "激励与治理"],
+      "forbidden_assumptions": ["不预设用户管理过大型社区", "不预设平台有无限预算"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-OPS-CROSS-TEAM",
+      "family_id": "operations",
+      "role_ids": ["ROLE-OPS-PLATFORM", "ROLE-OPS-COMMUNITY"],
+      "competency_ids": ["OPS-PROJECT-COLLAB"],
+      "intent": "execution_and_collaboration",
+      "question_type": "behavioral",
+      "difficulty": "intermediate",
+      "question_text": "请讲一次运营项目依赖产品、内容、销售或合作方的经历。你怎样拆任务、处理阻塞，并确认自己负责的部分完成？",
+      "followups": [
+        {"trigger":"claimed_team_outcome","question_text":"哪一项交付物是你亲自完成或亲自拍板的？"},
+        {"trigger":"missing_tradeoff","question_text":"资源冲突时你放弃了什么，向谁同步？"}
+      ],
+      "scoring_focus": ["依赖拆解", "风险处理", "个人责任边界"],
+      "forbidden_assumptions": ["不预设用户管理跨部门团队", "不预设所有合作都顺利"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-TENCENT-CAREERS-PUBLIC"]
+    },
+    {
+      "question_id": "Q-OPS-COMPLIANCE",
+      "family_id": "operations",
+      "role_ids": ["ROLE-OPS-GROWTH", "ROLE-OPS-PLATFORM", "ROLE-OPS-COMMUNITY"],
+      "competency_ids": ["OPS-RISK-COMPLIANCE"],
+      "intent": "decision_and_tradeoff",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "question_text": "业务希望用更激进的文案或激励规则快速提升转化。你会先检查哪些风险，并怎样提出不影响核心目标的替代方案？",
+      "followups": [
+        {"trigger":"missing_tradeoff","question_text":"如果业务坚持原方案，你的最低风险控制是什么？"},
+        {"trigger":"vague_answer","question_text":"请举出具体可能误导用户或诱导分享的表达。"}
+      ],
+      "scoring_focus": ["规则风险", "用户权益", "替代方案"],
+      "forbidden_assumptions": ["不预设用户有法务审批权", "不要求背诵法律条文"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-INTERNET-MARKETING-2021"]
+    },
+    {
+      "question_id": "Q-OPS-PLATFORM-ANALYSIS",
+      "family_id": "operations",
+      "role_ids": ["ROLE-OPS-GROWTH", "ROLE-OPS-PLATFORM"],
+      "competency_ids": ["OPS-MARKET-PLATFORM"],
+      "intent": "role_knowledge",
+      "question_type": "scenario",
+      "difficulty": "basic",
+      "question_text": "给你一个目标产品和目标人群，你会怎样选择两个运营渠道，并判断哪一个更值得先试？",
+      "followups": [
+        {"trigger":"vague_answer","question_text":"请说清渠道中的用户为什么会出现、平台如何分发，以及你用什么信号验证。"},
+        {"trigger":"missing_tradeoff","question_text":"两个渠道的资源和风险差异是什么？"}
+      ],
+      "scoring_focus": ["平台机制", "渠道与人群匹配", "验证标准"],
+      "forbidden_assumptions": ["不预设用户拥有投放预算", "不把平台案例直接当作适用证据"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-MEDIA-AUDIENCE",
+      "family_id": "new_media",
+      "role_ids": ["ROLE-MEDIA-CREATIVE", "ROLE-MEDIA-SHORTVIDEO", "ROLE-MEDIA-ACCOUNT"],
+      "competency_ids": ["MEDIA-AUDIENCE-INSIGHT"],
+      "intent": "user_research",
+      "question_type": "project_deep_dive",
+      "difficulty": "basic",
+      "question_text": "请挑一个你做过或准备做的内容选题，说明目标受众是谁、他们为什么关心，以及你的选题假设是什么。",
+      "followups": [
+        {"trigger":"vague_answer","question_text":"这个内容给用户的是信息、情绪、身份感还是行动帮助？"},
+        {"trigger":"missing_evidence","question_text":"你从哪里看到受众正在讨论这个主题？"}
+      ],
+      "scoring_focus": ["受众具体", "内容价值", "选题假设"],
+      "forbidden_assumptions": ["不预设用户有爆款", "不预设个人喜好代表受众"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-MEDIA-CREATIVE",
+      "family_id": "new_media",
+      "role_ids": ["ROLE-MEDIA-CREATIVE"],
+      "competency_ids": ["MEDIA-CREATIVE-PLANNING"],
+      "intent": "decision_and_tradeoff",
+      "question_type": "project_deep_dive",
+      "difficulty": "intermediate",
+      "question_text": "请讲一次你比较多个内容创意或选题方向的过程。你最终选了什么，舍弃了什么，依据是什么？",
+      "followups": [
+        {"trigger":"missing_tradeoff","question_text":"被舍弃的方向可能更吸引眼球，你为什么仍不选？"},
+        {"trigger":"missing_evidence","question_text":"哪个用户反馈或参考案例支持你的选择？"}
+      ],
+      "scoring_focus": ["创意与目标匹配", "比较能力", "取舍依据"],
+      "forbidden_assumptions": ["不预设用户做过商业投放", "不预设所有内容都需要爆款"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-MEDIA-SCRIPT",
+      "family_id": "new_media",
+      "role_ids": ["ROLE-MEDIA-CREATIVE", "ROLE-MEDIA-SHORTVIDEO"],
+      "competency_ids": ["MEDIA-SCRIPT-STORYBOARD"],
+      "intent": "execution_and_collaboration",
+      "question_type": "project_deep_dive",
+      "difficulty": "intermediate",
+      "question_text": "请拿一个你写过的脚本或分镜，说明开头怎样抓住注意力、关键信息放在哪里，以及最终希望用户做什么。",
+      "followups": [
+        {"trigger":"missing_evidence","question_text":"如果实际制作条件受限，你删过或改过哪个镜头？"},
+        {"trigger":"vague_answer","question_text":"哪一个镜头或句子承担最关键的信息，为什么放在那个位置？"}
+      ],
+      "scoring_focus": ["脚本结构", "镜头与信息", "行动目标"],
+      "forbidden_assumptions": ["不预设用户会专业拍摄", "不预设脚本一定成为爆款"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-MEDIA-PRODUCTION",
+      "family_id": "new_media",
+      "role_ids": ["ROLE-MEDIA-SHORTVIDEO", "ROLE-MEDIA-CREATIVE"],
+      "competency_ids": ["MEDIA-PRODUCTION"],
+      "intent": "execution_and_collaboration",
+      "question_type": "project_deep_dive",
+      "difficulty": "basic",
+      "question_text": "请说明你亲自完成过的一条内容从素材到发布的流程。你负责哪些制作环节，时间或工具限制带来什么影响？",
+      "followups": [
+        {"trigger":"claimed_team_outcome","question_text":"这条内容中哪一版剪辑、封面或字幕是你亲手做的？"},
+        {"trigger":"missing_tradeoff","question_text":"时间不够时你优先牺牲质量、速度还是互动设计？"}
+      ],
+      "scoring_focus": ["实际制作参与", "工具与流程", "质量取舍"],
+      "forbidden_assumptions": ["不预设用户会专业软件", "不预设内容由用户独立完成"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-MEDIA-ACCOUNT",
+      "family_id": "new_media",
+      "role_ids": ["ROLE-MEDIA-ACCOUNT"],
+      "competency_ids": ["MEDIA-ACCOUNT-OPERATIONS"],
+      "intent": "context_and_goal",
+      "question_type": "project_deep_dive",
+      "difficulty": "intermediate",
+      "question_text": "请描述一个你参与过的账号定位或内容栏目规划。这个账号服务谁、不做什么、各栏目承担什么作用？",
+      "followups": [
+        {"trigger":"missing_evidence","question_text":"历史内容或用户反馈怎样支持这一定位？"},
+        {"trigger":"vague_answer","question_text":"哪类内容后来被减少或停止，依据是什么？"}
+      ],
+      "scoring_focus": ["定位清晰", "内容矩阵", "持续运营依据"],
+      "forbidden_assumptions": ["不预设用户从零孵化账号", "不预设粉丝量是唯一成果"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-MEDIA-DISTRIBUTION",
+      "family_id": "new_media",
+      "role_ids": ["ROLE-MEDIA-SHORTVIDEO", "ROLE-MEDIA-ACCOUNT"],
+      "competency_ids": ["MEDIA-DISTRIBUTION-COMMUNITY"],
+      "intent": "execution_and_collaboration",
+      "question_type": "project_deep_dive",
+      "difficulty": "intermediate",
+      "question_text": "一次内容发布后，你如何安排互动、社群或二次分发？请说明你的选择依据和实际反馈。",
+      "followups": [
+        {"trigger":"missing_metric","question_text":"你怎样判断互动是有效关系建立，而不是一次性热闹？"},
+        {"trigger":"needs_counterexample","question_text":"哪条负面评论或用户问题改变了后续内容？"}
+      ],
+      "scoring_focus": ["发布与分发策略", "社区互动", "反馈回流"],
+      "forbidden_assumptions": ["不预设用户拥有社群", "不预设内容获得大量曝光"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-MEDIA-DATA",
+      "family_id": "new_media",
+      "role_ids": ["ROLE-MEDIA-SHORTVIDEO", "ROLE-MEDIA-ACCOUNT"],
+      "competency_ids": ["MEDIA-DATA-OPTIMIZATION"],
+      "intent": "metric_and_result",
+      "question_type": "project_deep_dive",
+      "difficulty": "advanced",
+      "question_text": "一条内容播放不错但互动很低，你会从哪些环节提出解释，并用下一版怎样验证？",
+      "followups": [
+        {"trigger":"vague_answer","question_text":"把你提到的指标写成明确的分子和分母。"},
+        {"trigger":"needs_counterexample","question_text":"如果下一版数据仍不变，你会如何修改判断？"}
+      ],
+      "scoring_focus": ["指标拆解", "内容归因", "验证闭环"],
+      "forbidden_assumptions": ["不预设用户看过后台数据", "不预设因果关系"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-MEDIA-RIGHTS",
+      "family_id": "new_media",
+      "role_ids": ["ROLE-MEDIA-CREATIVE", "ROLE-MEDIA-SHORTVIDEO", "ROLE-MEDIA-ACCOUNT"],
+      "competency_ids": ["MEDIA-COMPLIANCE-RIGHTS"],
+      "intent": "decision_and_tradeoff",
+      "question_type": "scenario",
+      "difficulty": "intermediate",
+      "question_text": "制作一条内容时，你找到一张很合适的网络图片和一段热门音乐。发布前你会怎样确认可用性并记录来源？",
+      "followups": [
+        {"trigger":"vague_answer","question_text":"如果联系不到原作者，你会怎样替代？"},
+        {"trigger":"missing_tradeoff","question_text":"点击率更高的标题与夸大表达之间，你的边界是什么？"}
+      ],
+      "scoring_focus": ["素材来源", "授权与版权", "夸大宣传风险"],
+      "forbidden_assumptions": ["不要求用户掌握法律细节", "不预设素材一定免费"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-MEDIA-MATRIX",
+      "family_id": "new_media",
+      "role_ids": ["ROLE-MEDIA-ACCOUNT", "ROLE-MEDIA-CREATIVE"],
+      "competency_ids": ["MEDIA-ACCOUNT-OPERATIONS", "MEDIA-CREATIVE-PLANNING"],
+      "intent": "decision_and_tradeoff",
+      "question_type": "scenario",
+      "difficulty": "advanced",
+      "question_text": "如果账号要同时做热点内容、常青内容和品牌内容，你会怎样分配比例并避免定位漂移？",
+      "followups": [
+        {"trigger":"missing_tradeoff","question_text":"哪类内容最可能带来短期流量，又最容易伤害定位？"},
+        {"trigger":"missing_metric","question_text":"你会看哪些指标来发现定位漂移？"}
+      ],
+      "scoring_focus": ["内容矩阵", "定位一致性", "短期与长期目标"],
+      "forbidden_assumptions": ["不预设用户运营多平台矩阵", "不要求固定内容比例"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    },
+    {
+      "question_id": "Q-MEDIA-PLATFORM",
+      "family_id": "new_media",
+      "role_ids": ["ROLE-MEDIA-CREATIVE", "ROLE-MEDIA-SHORTVIDEO", "ROLE-MEDIA-ACCOUNT"],
+      "competency_ids": ["MEDIA-PLATFORM-ANALYSIS"],
+      "intent": "role_knowledge",
+      "question_type": "scenario",
+      "difficulty": "basic",
+      "question_text": "同一个主题要发到两个不同的内容平台。你会怎样调整时长、信息结构、标题和互动方式？请说明平台差异。",
+      "followups": [
+        {"trigger":"vague_answer","question_text":"这两个平台的用户动机和分发方式具体不同在哪里？"},
+        {"trigger":"missing_evidence","question_text":"你会用什么初始数据判断改编是否有效？"}
+      ],
+      "scoring_focus": ["平台机制", "内容适配", "验证方式"],
+      "forbidden_assumptions": ["不要求用户运营过大号", "不把所有平台规则当成永久不变"],
+      "provenance": "original_practice_prompt",
+      "source_refs": ["SRC-PROJECT-QUESTION-RUBRIC", "SRC-MOHRSS-MEDIA-OPERATOR-2023"]
+    }
+  ]
+}
+

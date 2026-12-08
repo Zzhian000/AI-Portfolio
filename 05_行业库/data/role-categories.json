@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.1.0",
+  "generated_at": "2026-12-03",
+  "categories": [
+    {
+      "category_id": "ROLE-PRODUCT",
+      "profile_value": "product",
+      "name": "产品与项目",
+      "aliases": ["产品经理", "产品策划", "项目产品", "AI产品经理"],
+      "examples": ["AI/Agent 产品经理", "平台产品经理", "增长产品经理"],
+      "evidence_focus": ["问题定义", "方案取舍", "指标与结果", "跨团队推进"],
+      "coverage_depth": "deep",
+      "source_note": "岗位、能力项和企业官方 JD 已进入 V1 深度行业库。"
+    },
+    {
+      "category_id": "ROLE-OPERATIONS",
+      "profile_value": "operations",
+      "name": "运营与增长",
+      "aliases": ["运营", "用户运营", "增长运营", "产品运营"],
+      "examples": ["用户增长运营", "平台产品运营", "社区生态运营"],
+      "evidence_focus": ["用户分层", "漏斗与活动", "数据复盘", "生态治理"],
+      "coverage_depth": "deep",
+      "source_note": "岗位、能力项和企业官方 JD 已进入 V1 深度行业库。"
+    },
+    {
+      "category_id": "ROLE-NEW-MEDIA",
+      "profile_value": "new_media",
+      "name": "新媒体与内容",
+      "aliases": ["新媒体运营", "内容运营", "短视频运营", "账号运营"],
+      "examples": ["内容/创意策划", "短视频运营", "账号与内容生态运营"],
+      "evidence_focus": ["受众判断", "选题脚本", "分发互动", "内容复盘"],
+      "coverage_depth": "deep",
+      "source_note": "岗位、能力项和企业官方 JD 已进入 V1 深度行业库。"
+    },
+    {
+      "category_id": "ROLE-MARKETING",
+      "profile_value": "marketing",
+      "name": "市场营销与品牌",
+      "aliases": ["市场营销", "品牌策划", "市场推广", "整合营销"],
+      "examples": ["品牌营销", "市场策划", "整合传播"],
+      "evidence_focus": ["市场洞察", "传播策略", "预算取舍", "效果复盘"],
+      "coverage_depth": "general",
+      "source_note": "当前使用项目编辑的通用能力框架，不宣称已建立同等深度岗位库。"
+    },
+    {
+      "category_id": "ROLE-SALES-BUSINESS",
+      "profile_value": "sales_business",
+      "name": "销售与商务",
+      "aliases": ["销售", "商务", "BD", "业务拓展"],
+      "examples": ["商务拓展", "客户经理", "渠道销售"],
+      "evidence_focus": ["客户洞察", "方案表达", "谈判取舍", "业绩归因"],
+      "coverage_depth": "general",
+      "source_note": "当前使用项目编辑的通用能力框架，不宣称已建立同等深度岗位库。"
+    },
+    {
+      "category_id": "ROLE-CUSTOMER-SUCCESS",
+      "profile_value": "customer_success",
+      "name": "客户成功与支持",
+      "aliases": ["客户成功", "客户支持", "售后服务", "解决方案顾问"],
+      "examples": ["客户成功经理", "技术支持", "客户运营"],
+      "evidence_focus": ["需求澄清", "问题解决", "关系维护", "服务复盘"],
+      "coverage_depth": "general",
+      "source_note": "当前使用项目编辑的通用能力框架，不宣称已建立同等深度岗位库。"
+    },
+    {
+      "category_id": "ROLE-HUMAN-RESOURCES",
+      "profile_value": "human_resources",
+      "name": "人力资源",
+      "aliases": ["HR", "招聘", "人力资源", "组织发展"],
+      "examples": ["招聘专员", "HRBP", "培训与发展"],
+      "evidence_focus": ["岗位理解", "沟通判断", "流程执行", "组织与合规"],
+      "coverage_depth": "general",
+      "source_note": "当前使用项目编辑的通用能力框架，不宣称已建立同等深度岗位库。"
+    },
+    {
+      "category_id": "ROLE-FINANCE-LEGAL",
+      "profile_value": "finance_legal",
+      "name": "财务与法务",
+      "aliases": ["财务", "会计", "法务", "合规"],
+      "examples": ["财务分析", "企业法务", "合规专员"],
+      "evidence_focus": ["数据准确性", "规则意识", "风险识别", "文档证据"],
+      "coverage_depth": "general",
+      "source_note": "当前使用项目编辑的通用能力框架，不宣称已建立同等深度岗位库。"
+    },
+    {
+      "category_id": "ROLE-SUPPLY-CHAIN",
+      "profile_value": "supply_chain",
+      "name": "供应链与采购",
+      "aliases": ["供应链", "采购", "物流", "计划"],
+      "examples": ["采购专员", "供应链计划", "物流运营"],
+      "evidence_focus": ["需求预测", "成本约束", "协同交付", "异常处理"],
+      "coverage_depth": "general",
+      "source_note": "当前使用项目编辑的通用能力框架，不宣称已建立同等深度岗位库。"
+    },
+    {
+      "category_id": "ROLE-DESIGN",
+      "profile_value": "design",
+      "name": "设计与体验",
+      "aliases": ["UI设计", "UX设计", "视觉设计", "交互设计"],
+      "examples": ["产品设计师", "交互设计师", "品牌设计师"],
+      "evidence_focus": ["问题理解", "方案过程", "设计取舍", "可用性验证"],
+      "coverage_depth": "general",
+      "source_note": "当前使用项目编辑的通用能力框架，不宣称已建立同等深度岗位库。"
+    },
+    {
+      "category_id": "ROLE-DATA-ANALYSIS",
+      "profile_value": "data_analysis",
+      "name": "数据分析与商业分析",
+      "aliases": ["数据分析", "商业分析", "BI", "数据运营"],
+      "examples": ["数据分析师", "商业分析", "策略分析"],
+      "evidence_focus": ["问题拆解", "口径设计", "分析过程", "结论边界"],
+      "coverage_depth": "general",
+      "source_note": "当前使用项目编辑的通用能力框架，不宣称已建立同等深度岗位库。"
+    },
+    {
+      "category_id": "ROLE-GENERAL",
+      "profile_value": "general",
+      "name": "通用职能",
+      "aliases": ["通用岗位", "职能岗位", "综合管理", "管培生"],
+      "examples": ["综合运营", "项目助理", "管理培训生"],
+      "evidence_focus": ["任务边界", "协作过程", "交付证据", "迁移能力"],
+      "coverage_depth": "general",
+      "source_note": "当前使用项目编辑的通用能力框架，不宣称已建立同等深度岗位库。"
+    }
+  ]
+}

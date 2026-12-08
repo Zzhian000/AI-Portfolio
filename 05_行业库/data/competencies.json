@@ -1,0 +1,655 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-02",
+  "competencies": [
+    {
+      "competency_id": "PROD-PROBLEM-DISCOVERY",
+      "family_id": "product",
+      "name": "问题发现与目标定义",
+      "category": "process_skill",
+      "definition": "能从用户现象、业务约束和现有方案中界定真正问题，说明为什么值得解决以及本次不解决什么。",
+      "source_basis": "jd_pattern",
+      "observable_indicators": [
+        {
+          "indicator_id": "PROD-PROBLEM-DISCOVERY-I1",
+          "statement": "能用具体用户、场景和障碍描述问题，并区分现象与根因假设。",
+          "acceptable_evidence": "项目背景、访谈笔记、问题清单、需求背景或决策记录。",
+          "interview_probe": "你当时观察到的现象是什么，为什么判断根因不是表面上的那个问题？"
+        },
+        {
+          "indicator_id": "PROD-PROBLEM-DISCOVERY-I2",
+          "statement": "能说明项目目标、非目标和放弃其他方向的原因。",
+          "acceptable_evidence": "目标定义、优先级列表、决策记录或版本范围说明。",
+          "interview_probe": "你当时主动不做什么，为什么这个范围比另一个方向更值得？"
+        }
+      ],
+      "not_sufficient_evidence": ["只说“发现用户有痛点”", "只引用行业趋势，没有具体用户场景"],
+      "source_refs": ["SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "PROD-USER-RESEARCH",
+      "family_id": "product",
+      "name": "用户研究与洞察",
+      "category": "process_skill",
+      "definition": "能选择合适的定性或定量方法理解用户行为、需求和差异，并把发现转化为产品判断。",
+      "source_basis": "jd_pattern",
+      "observable_indicators": [
+        {
+          "indicator_id": "PROD-USER-RESEARCH-I1",
+          "statement": "能说明研究对象、问题设计、样本限制和得到的关键发现。",
+          "acceptable_evidence": "访谈提纲、问卷、观察记录、样本说明或研究结论。",
+          "interview_probe": "你问了哪些问题，哪个回答改变了你原本的判断？"
+        },
+        {
+          "indicator_id": "PROD-USER-RESEARCH-I2",
+          "statement": "能把研究结论落到具体产品取舍，而不是停留在用户画像描述。",
+          "acceptable_evidence": "需求变更、原型调整、优先级变化或决策记录。",
+          "interview_probe": "这个洞察最后改变了一个什么具体设计或优先级？"
+        }
+      ],
+      "not_sufficient_evidence": ["只写“做过用户访谈”", "只展示画像，没有说明研究如何影响决策"],
+      "source_refs": ["SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "PROD-REQUIREMENT-PRD",
+      "family_id": "product",
+      "name": "需求定义与 PRD",
+      "category": "knowledge_skill",
+      "definition": "能把模糊需求拆成可执行的范围、流程、规则、状态、异常和验收条件，并让协作方对同一目标形成共识。",
+      "source_basis": "jd_pattern",
+      "observable_indicators": [
+        {
+          "indicator_id": "PROD-REQUIREMENT-PRD-I1",
+          "statement": "PRD 能描述用户目标、主流程、边界、异常和验收，而不只是功能清单。",
+          "acceptable_evidence": "PRD 片段、流程图、状态说明、验收表或原型注释。",
+          "interview_probe": "请挑一个异常分支，说明你如何在文档里定义它的处理和验收。"
+        },
+        {
+          "indicator_id": "PROD-REQUIREMENT-PRD-I2",
+          "statement": "能解释需求优先级和范围变化对研发、设计或业务的影响。",
+          "acceptable_evidence": "需求池、版本计划、评审记录或变更说明。",
+          "interview_probe": "哪一个需求被砍或延期了，你依据什么做这个取舍？"
+        }
+      ],
+      "not_sufficient_evidence": ["只展示页面截图，没有规则和验收", "用“写了 PRD”代替说明文档质量"],
+      "source_refs": ["SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "PROD-SOLUTION-FLOW",
+      "family_id": "product",
+      "name": "方案与交互设计",
+      "category": "judgment_skill",
+      "definition": "能在约束下比较多种方案，设计用户可理解、技术可实现的流程与交互，并说明取舍依据。",
+      "source_basis": "jd_pattern",
+      "observable_indicators": [
+        {
+          "indicator_id": "PROD-SOLUTION-FLOW-I1",
+          "statement": "能给出至少一个真实考虑过的替代方案，并说明成本、风险和适用条件。",
+          "acceptable_evidence": "方案对比、原型迭代、技术评审记录或决策说明。",
+          "interview_probe": "如果不采用最终方案，另一个方案会带来什么代价？"
+        },
+        {
+          "indicator_id": "PROD-SOLUTION-FLOW-I2",
+          "statement": "能用主流程、状态变化和异常处理说明用户怎样完成任务。",
+          "acceptable_evidence": "流程图、交互稿、状态图、可用性测试记录或演示。",
+          "interview_probe": "用户在哪个步骤最容易迷失，你如何降低理解和操作成本？"
+        }
+      ],
+      "not_sufficient_evidence": ["只说参考竞品", "只展示高保真界面，没有流程与状态逻辑"],
+      "source_refs": ["SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "PROD-DATA-METRICS",
+      "family_id": "product",
+      "name": "指标与数据判断",
+      "category": "judgment_skill",
+      "definition": "能围绕产品目标定义指标、数据来源、观察周期和解释边界，并用数据支持或修正判断。",
+      "source_basis": "jd_pattern",
+      "observable_indicators": [
+        {
+          "indicator_id": "PROD-DATA-METRICS-I1",
+          "statement": "能区分结果指标、过程指标和 guardrail，并说明为何选择这些指标。",
+          "acceptable_evidence": "指标树、埋点表、分析笔记或版本目标。",
+          "interview_probe": "你选择的核心指标是什么，它可能掩盖什么副作用？"
+        },
+        {
+          "indicator_id": "PROD-DATA-METRICS-I2",
+          "statement": "能说明数据口径、样本范围和因果关系限制，不只报一个好看的百分比。",
+          "acceptable_evidence": "口径文档、数据截图、分析结论或实验复盘。",
+          "interview_probe": "这组变化还可能由哪些因素造成，你如何排除或承认不确定性？"
+        }
+      ],
+      "not_sufficient_evidence": ["只给数字但不说明来源和口径", "把相关性直接说成因果"],
+      "source_refs": ["SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "PROD-AI-CAPABILITY",
+      "family_id": "product",
+      "name": "AI 能力边界与产品化",
+      "category": "knowledge_skill",
+      "definition": "理解 LLM、Prompt、RAG、工具调用、上下文和评测的基本边界，并能把模型能力转成有失败兜底的产品体验。",
+      "source_basis": "jd_pattern",
+      "observable_indicators": [
+        {
+          "indicator_id": "PROD-AI-CAPABILITY-I1",
+          "statement": "能解释为什么选择某个 AI 方案，以及它在延迟、成本、准确性和可控性上的取舍。",
+          "acceptable_evidence": "方案对比、模型测试记录、成本估算或架构说明。",
+          "interview_probe": "如果不使用大模型，产品还能怎样解决；你为什么仍选择 AI？"
+        },
+        {
+          "indicator_id": "PROD-AI-CAPABILITY-I2",
+          "statement": "能设计失败提示、用户确认、重试或人工兜底，并定义质量评测用例。",
+          "acceptable_evidence": "异常流程、评测集、Badcase 记录、用户确认页面或回退机制。",
+          "interview_probe": "模型答错时，用户看到什么，系统如何避免把错误包装成确定结论？"
+        }
+      ],
+      "not_sufficient_evidence": ["只会说 Prompt/RAG 名词", "只展示成功 Demo，没有失败样例和边界"],
+      "source_refs": ["SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "PROD-EXECUTION-COLLAB",
+      "family_id": "product",
+      "name": "跨团队推进与交付",
+      "category": "process_skill",
+      "definition": "能围绕目标拆解任务、明确依赖与责任人、处理分歧和阻塞，推动产品从方案走到可验证交付。",
+      "source_basis": "jd_pattern",
+      "observable_indicators": [
+        {
+          "indicator_id": "PROD-EXECUTION-COLLAB-I1",
+          "statement": "能说明一个跨角色分歧、冲突点、协调动作和最终决策。",
+          "acceptable_evidence": "评审记录、里程碑、问题清单、协作记录或复盘。",
+          "interview_probe": "谁最初不同意你的方案，你用什么证据推动团队继续？"
+        },
+        {
+          "indicator_id": "PROD-EXECUTION-COLLAB-I2",
+          "statement": "能区分个人负责的动作与团队共同产出，不把协作结果全部归为个人成果。",
+          "acceptable_evidence": "职责拆分、任务清单、版本记录或同事可验证的交付物。",
+          "interview_probe": "这个结果中哪一部分是你亲自完成并可以展示的？"
+        }
+      ],
+      "not_sufficient_evidence": ["只写“推动团队上线”", "用团队成果替代个人贡献"],
+      "source_refs": ["SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "PROD-EXPERIMENT-ITERATION",
+      "family_id": "product",
+      "name": "验证、复盘与迭代",
+      "category": "process_skill",
+      "definition": "能为关键假设设计验证方式，依据反馈或数据发现问题，解释保留、修改和停止某个方案的理由。",
+      "source_basis": "jd_pattern",
+      "observable_indicators": [
+        {
+          "indicator_id": "PROD-EXPERIMENT-ITERATION-I1",
+          "statement": "能把关键假设转成访谈、原型测试、灰度或 A/B 等可执行验证。",
+          "acceptable_evidence": "测试计划、实验说明、反馈记录或版本对比。",
+          "interview_probe": "你最想验证的假设是什么，为什么不用另一种验证方式？"
+        },
+        {
+          "indicator_id": "PROD-EXPERIMENT-ITERATION-I2",
+          "statement": "能说明一次不理想结果如何改变后续方案。",
+          "acceptable_evidence": "Badcase、复盘、下一版改动或停止决策。",
+          "interview_probe": "哪次结果证明你错了，你具体改了什么？"
+        }
+      ],
+      "not_sufficient_evidence": ["只许愿后续优化", "没有失败或反证样例"],
+      "source_refs": ["SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "PROD-RISK-COMPLIANCE",
+      "family_id": "product",
+      "name": "隐私、安全与合规判断",
+      "category": "judgment_skill",
+      "definition": "能识别用户数据、权限、模型输出或商业规则中的风险，并在产品流程中设置授权、提示和最小化措施。",
+      "source_basis": "editorial_synthesis",
+      "observable_indicators": [
+        {
+          "indicator_id": "PROD-RISK-COMPLIANCE-I1",
+          "statement": "能指出项目使用了哪些用户数据、为什么需要、如何获得授权和如何删除。",
+          "acceptable_evidence": "数据清单、权限说明、隐私提示、删除流程或风险评估。",
+          "interview_probe": "哪项数据其实可以不收集，你如何处理用户拒绝授权？"
+        },
+        {
+          "indicator_id": "PROD-RISK-COMPLIANCE-I2",
+          "statement": "能识别 AI 输出可能误导、越权或泄露的场景，并设计提示、确认或阻断。",
+          "acceptable_evidence": "异常流程、风险清单、系统提示、人工确认或审计记录。",
+          "interview_probe": "如果模型生成了没有依据的结论，产品如何阻止它进入正式报告？"
+        }
+      ],
+      "not_sufficient_evidence": ["只说“注意隐私”", "没有数据清单、权限或失败兜底"],
+      "source_refs": ["SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "OPS-MARKET-PLATFORM",
+      "family_id": "operations",
+      "name": "行业与平台分析",
+      "category": "knowledge_skill",
+      "definition": "能搜集并辨别行业和平台信息，理解平台规则、用户语境、竞争格局和自身资源边界。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "OPS-MARKET-PLATFORM-I1",
+          "statement": "能说明信息来源、平台差异和结论的适用边界，而不是复制行业报告结论。",
+          "acceptable_evidence": "行业分析、来源清单、平台对比或决策备忘录。",
+          "interview_probe": "哪一条信息改变了你的运营判断，你如何确认它可靠？"
+        },
+        {
+          "indicator_id": "OPS-MARKET-PLATFORM-I2",
+          "statement": "能把分析转成目标人群、渠道或运营策略选择。",
+          "acceptable_evidence": "策略方案、渠道选择表、活动规划或复盘。",
+          "interview_probe": "平台分析最终让你放弃了哪个渠道或人群，为什么？"
+        }
+      ],
+      "not_sufficient_evidence": ["只堆行业报告截图", "把平台流量规则当作不变的常识"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "OPS-USER-INSIGHT",
+      "family_id": "operations",
+      "name": "用户洞察与分层",
+      "category": "process_skill",
+      "definition": "能理解不同用户阶段、需求和行为差异，形成可执行的用户分层与运营假设。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "OPS-USER-INSIGHT-I1",
+          "statement": "能说明分层维度、每层用户的核心任务和对应的运营动作。",
+          "acceptable_evidence": "用户分层表、访谈记录、行为分析或运营策略。",
+          "interview_probe": "这两个用户群为什么不能使用同一套运营动作？"
+        },
+        {
+          "indicator_id": "OPS-USER-INSIGHT-I2",
+          "statement": "能用用户反馈或行为数据修正原先假设。",
+          "acceptable_evidence": "反馈摘要、行为截图、假设变更记录或复盘。",
+          "interview_probe": "哪条用户反馈超出了你的预期，你如何验证它不是个例？"
+        }
+      ],
+      "not_sufficient_evidence": ["只写目标用户是年轻人", "用人口属性代替真实需求和行为"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-MOHRSS-INTERNET-MARKETING-2021", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "OPS-CONTENT-ACTIVITY",
+      "family_id": "operations",
+      "name": "内容与活动运营",
+      "category": "process_skill",
+      "definition": "能围绕运营目标设计内容或活动机制，明确目标用户、参与动机、执行节奏和衡量方式。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "OPS-CONTENT-ACTIVITY-I1",
+          "statement": "能说明内容/活动的目标、目标人群、参与路径和资源约束。",
+          "acceptable_evidence": "活动方案、内容日历、执行清单或复盘。",
+          "interview_probe": "参与动机是什么，为什么用户愿意完成这一步？"
+        },
+        {
+          "indicator_id": "OPS-CONTENT-ACTIVITY-I2",
+          "statement": "能在执行后比较目标与实际，解释有效或无效的原因。",
+          "acceptable_evidence": "活动数据、用户反馈、问题记录或下一版方案。",
+          "interview_probe": "这次活动的哪个设计最有效，哪个动作其实是浪费？"
+        }
+      ],
+      "not_sufficient_evidence": ["只展示活动海报", "只写曝光量，不说明参与和后续行为"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "OPS-GROWTH-FUNNEL",
+      "family_id": "operations",
+      "name": "增长漏斗与策略设计",
+      "category": "judgment_skill",
+      "definition": "能拆解获客、激活、留存、转化或推荐链路，定位瓶颈并提出可执行的运营策略。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "OPS-GROWTH-FUNNEL-I1",
+          "statement": "能画出目标用户从触达到完成关键行为的漏斗，并指定每步指标。",
+          "acceptable_evidence": "漏斗图、指标口径、渠道数据或用户路径说明。",
+          "interview_probe": "漏斗中你最先处理哪一段，依据是什么？"
+        },
+        {
+          "indicator_id": "OPS-GROWTH-FUNNEL-I2",
+          "statement": "能说明一个策略为什么作用于该瓶颈，以及如何验证有效。",
+          "acceptable_evidence": "策略假设、实验设计、前后对比或复盘。",
+          "interview_probe": "这项动作提升的可能只是短期数字吗，你如何避免副作用？"
+        }
+      ],
+      "not_sufficient_evidence": ["只说拉新、促活、留存三个词", "把大量曝光等同于有效增长"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "OPS-DATA-ANALYSIS",
+      "family_id": "operations",
+      "name": "运营数据分析",
+      "category": "knowledge_skill",
+      "definition": "能定义运营指标、检查数据质量、比较目标与结果，并从数据中形成可执行判断。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "OPS-DATA-ANALYSIS-I1",
+          "statement": "能说明指标口径、数据周期和样本限制。",
+          "acceptable_evidence": "指标表、分析文档、SQL/BI 截图或数据说明。",
+          "interview_probe": "这个指标的定义是什么，换一种口径会不会改变结论？"
+        },
+        {
+          "indicator_id": "OPS-DATA-ANALYSIS-I2",
+          "statement": "能把数据发现转成一个具体的运营动作或后续验证。",
+          "acceptable_evidence": "分析结论、动作清单、实验计划或复盘。",
+          "interview_probe": "数据发现问题后，你实际改了哪个流程或策略？"
+        }
+      ],
+      "not_sufficient_evidence": ["只列 DAU/UV 等缩写", "没有口径，也没有行动变化"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "OPS-EXPERIMENT-REVIEW",
+      "family_id": "operations",
+      "name": "实验与复盘",
+      "category": "process_skill",
+      "definition": "能围绕运营假设设计低成本验证，比较结果与目标，区分噪声、失败和学习。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "OPS-EXPERIMENT-REVIEW-I1",
+          "statement": "能说明实验的对象、周期、成功标准和停止条件。",
+          "acceptable_evidence": "实验方案、AB 记录、观察表或复盘。",
+          "interview_probe": "如果结果不明显，你会在什么条件下停止？"
+        },
+        {
+          "indicator_id": "OPS-EXPERIMENT-REVIEW-I2",
+          "statement": "能指出一次运营判断的错误和下一步修正。",
+          "acceptable_evidence": "失败复盘、用户反馈、版本变化或指标变化。",
+          "interview_probe": "这次没有达到目标，真正的原因和下一次改动是什么？"
+        }
+      ],
+      "not_sufficient_evidence": ["只说做过 A/B 测试", "把一次活动结果直接外推到所有用户"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "OPS-COMMUNITY-ECOSYSTEM",
+      "family_id": "operations",
+      "name": "社区与生态运营",
+      "category": "process_skill",
+      "definition": "能理解用户、创作者、达人或合作方的激励与关系，设计分层、互动和治理机制。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "OPS-COMMUNITY-ECOSYSTEM-I1",
+          "statement": "能识别生态中的关键角色、各自诉求和贡献方式。",
+          "acceptable_evidence": "角色地图、合作规则、创作者分层或访谈记录。",
+          "interview_probe": "为什么这个角色愿意持续贡献，平台提供了什么价值？"
+        },
+        {
+          "indicator_id": "OPS-COMMUNITY-ECOSYSTEM-I2",
+          "statement": "能说明一个分层、激励或治理规则的执行结果和风险。",
+          "acceptable_evidence": "社区规则、活动数据、用户反馈或违规处理记录。",
+          "interview_probe": "规则上线后，哪类用户被意外伤害或获得了不当收益？"
+        }
+      ],
+      "not_sufficient_evidence": ["只说维护社群", "只有群人数，没有互动、贡献和留存"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "OPS-PROJECT-COLLAB",
+      "family_id": "operations",
+      "name": "跨团队项目推进",
+      "category": "process_skill",
+      "definition": "能拆解运营项目、明确依赖和节奏，协调产品、内容、销售或生态伙伴推进落地。",
+      "source_basis": "jd_pattern",
+      "observable_indicators": [
+        {
+          "indicator_id": "OPS-PROJECT-COLLAB-I1",
+          "statement": "能说明项目目标、关键里程碑、依赖和风险处理。",
+          "acceptable_evidence": "排期表、任务清单、风险记录或上线复盘。",
+          "interview_probe": "哪个依赖最可能拖垮项目，你提前做了什么？"
+        },
+        {
+          "indicator_id": "OPS-PROJECT-COLLAB-I2",
+          "statement": "能说明个人负责的动作和团队共同成果的边界。",
+          "acceptable_evidence": "职责拆分、交付物、协作记录或复盘。",
+          "interview_probe": "这件事中你实际拍板了什么，哪些只是执行别人的决定？"
+        }
+      ],
+      "not_sufficient_evidence": ["只写“跨部门沟通”", "把所有协作成果都说成个人主导"],
+      "source_refs": ["SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "OPS-RISK-COMPLIANCE",
+      "family_id": "operations",
+      "name": "平台规则与合规风险",
+      "category": "judgment_skill",
+      "definition": "能识别平台内容、营销、数据、直播或用户权益风险，并在运营流程中设置检查和处置。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "OPS-RISK-COMPLIANCE-I1",
+          "statement": "能说出一个运营方案涉及的规则风险、受影响用户和处置方案。",
+          "acceptable_evidence": "合规检查表、审核流程、风险预案或事件复盘。",
+          "interview_probe": "哪一步最可能违规，用户投诉时运营如何止损？"
+        },
+        {
+          "indicator_id": "OPS-RISK-COMPLIANCE-I2",
+          "statement": "能说明如何避免夸大宣传、诱导分享或未经授权使用用户数据。",
+          "acceptable_evidence": "文案审核、授权记录、隐私说明或风控规则。",
+          "interview_probe": "如果业务目标要求更激进的文案，你的底线和替代方案是什么？"
+        }
+      ],
+      "not_sufficient_evidence": ["只说“遵守平台规则”", "不能指出具体风险或处置动作"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-MOHRSS-INTERNET-MARKETING-2021", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "MEDIA-PLATFORM-ANALYSIS",
+      "family_id": "new_media",
+      "name": "平台与内容生态分析",
+      "category": "knowledge_skill",
+      "definition": "能理解不同内容平台的分发、内容形态、用户习惯和运营规则，并据此选择合适表达。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "MEDIA-PLATFORM-ANALYSIS-I1",
+          "statement": "能比较两个平台的内容形态、用户动机和分发差异，并说明选择理由。",
+          "acceptable_evidence": "平台对比、内容样例、选题说明或发布复盘。",
+          "interview_probe": "同一条内容为什么适合这个平台，不适合另一个平台？"
+        },
+        {
+          "indicator_id": "MEDIA-PLATFORM-ANALYSIS-I2",
+          "statement": "能跟踪平台规则变化并调整发布时间、形式、标题或互动方式。",
+          "acceptable_evidence": "规则来源、版本记录、内容调整或数据变化。",
+          "interview_probe": "哪次平台变化影响了你的内容策略，你怎么发现并应对？"
+        }
+      ],
+      "not_sufficient_evidence": ["只知道平台名称", "复制平台热点但没有用户和内容逻辑"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "MEDIA-AUDIENCE-INSIGHT",
+      "family_id": "new_media",
+      "name": "用户语境与选题洞察",
+      "category": "judgment_skill",
+      "definition": "能识别目标受众的兴趣、语境、痛点、热梗和内容消费习惯，形成可验证的选题假设。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "MEDIA-AUDIENCE-INSIGHT-I1",
+          "statement": "能说明目标受众正在讨论什么、为什么关心，以及选题与其关系。",
+          "acceptable_evidence": "评论分析、热点记录、选题板、用户反馈或访谈。",
+          "interview_probe": "这个选题满足了用户的什么情绪或任务？"
+        },
+        {
+          "indicator_id": "MEDIA-AUDIENCE-INSIGHT-I2",
+          "statement": "能通过发布后的互动或反馈判断选题假设是否成立。",
+          "acceptable_evidence": "评论归类、完播/互动变化、内容复盘或下一版选题。",
+          "interview_probe": "哪条评论证明你的受众判断错了？"
+        }
+      ],
+      "not_sufficient_evidence": ["只说年轻用户喜欢某内容", "用个人喜好代替目标受众证据"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "MEDIA-CREATIVE-PLANNING",
+      "family_id": "new_media",
+      "name": "创意与内容策划",
+      "category": "judgment_skill",
+      "definition": "能把平台、用户和传播目标转成清晰的创意概念、内容结构和执行计划。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "MEDIA-CREATIVE-PLANNING-I1",
+          "statement": "能说明创意概念、目标受众、传播目的和选择的内容形式如何相互匹配。",
+          "acceptable_evidence": "创意方案、内容日历、脚本提案、竞品参考或执行计划。",
+          "interview_probe": "这个创意除了有趣，具体要改变用户的什么认知或行为？"
+        },
+        {
+          "indicator_id": "MEDIA-CREATIVE-PLANNING-I2",
+          "statement": "能比较至少两个选题方向并说明舍弃原因。",
+          "acceptable_evidence": "选题对比、内容版本、评审记录或决策说明。",
+          "interview_probe": "你最终没有做哪个方向，原因是什么？"
+        }
+      ],
+      "not_sufficient_evidence": ["只写脑洞大、有网感", "只给最终海报或视频，没有目标和取舍"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "MEDIA-SCRIPT-STORYBOARD",
+      "family_id": "new_media",
+      "name": "脚本与分镜表达",
+      "category": "knowledge_skill",
+      "definition": "能把创意转成可拍摄或可制作的结构，明确开场、信息节奏、画面、文案和行动目标。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "MEDIA-SCRIPT-STORYBOARD-I1",
+          "statement": "脚本能体现目标受众、内容节奏、关键信息和最终行动。",
+          "acceptable_evidence": "脚本、分镜、口播稿、拍摄清单或发布成品。",
+          "interview_probe": "哪一句或哪个镜头承担了最关键的信息，为什么放在那里？"
+        },
+        {
+          "indicator_id": "MEDIA-SCRIPT-STORYBOARD-I2",
+          "statement": "能根据制作条件调整脚本，而不是只写无法执行的理想版本。",
+          "acceptable_evidence": "版本对比、道具/场地限制、拍摄记录或返工说明。",
+          "interview_probe": "预算或场景受限时，你删掉了什么，保留了什么？"
+        }
+      ],
+      "not_sufficient_evidence": ["只写文案短句", "脚本没有目标、节奏或画面信息"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "MEDIA-PRODUCTION",
+      "family_id": "new_media",
+      "name": "内容制作与呈现",
+      "category": "knowledge_skill",
+      "definition": "能使用合适的制作工具和方法完成图文、短视频或视听内容，并对清晰度、节奏和风格一致性负责。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "MEDIA-PRODUCTION-I1",
+          "statement": "能说明从素材、剪辑、字幕、封面到发布的制作流程和实际承担环节。",
+          "acceptable_evidence": "工程文件、制作清单、版本记录、成品或发布链接。",
+          "interview_probe": "哪一版成品暴露了制作问题，你具体如何修复？"
+        },
+        {
+          "indicator_id": "MEDIA-PRODUCTION-I2",
+          "statement": "能在制作质量和交付速度之间做明确取舍，并说明对最终效果的影响。",
+          "acceptable_evidence": "制作周期、简化方案、版本对比或复盘。",
+          "interview_probe": "时间不够时你优先牺牲了什么，为什么可以牺牲？"
+        }
+      ],
+      "not_sufficient_evidence": ["只提供转发链接", "不能说明自己负责的制作环节"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "MEDIA-ACCOUNT-OPERATIONS",
+      "family_id": "new_media",
+      "name": "账号定位与内容矩阵",
+      "category": "process_skill",
+      "definition": "能围绕账号定位、目标用户和内容供给设计持续运营机制，保持内容一致并形成可复用栏目。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "MEDIA-ACCOUNT-OPERATIONS-I1",
+          "statement": "能说明账号定位、目标受众、内容支柱和不同栏目之间的关系。",
+          "acceptable_evidence": "账号规划、内容矩阵、栏目表或历史发布记录。",
+          "interview_probe": "这个账号不做什么内容，为什么？"
+        },
+        {
+          "indicator_id": "MEDIA-ACCOUNT-OPERATIONS-I2",
+          "statement": "能基于发布反馈调整栏目频次、选题或表达，而不靠随机追热点。",
+          "acceptable_evidence": "内容日历、数据对比、选题复盘或栏目迭代记录。",
+          "interview_probe": "哪类内容被你减少了，依据是什么？"
+        }
+      ],
+      "not_sufficient_evidence": ["只报粉丝数", "没有账号定位和持续内容机制"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "MEDIA-DISTRIBUTION-COMMUNITY",
+      "family_id": "new_media",
+      "name": "分发、互动与社区维护",
+      "category": "process_skill",
+      "definition": "能围绕内容发布后的分发、评论互动、创作者或用户社群进行运营，形成反馈和二次传播。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "MEDIA-DISTRIBUTION-COMMUNITY-I1",
+          "statement": "能说明发布节奏、分发渠道、互动策略和目标人群之间的关系。",
+          "acceptable_evidence": "发布计划、渠道表、评论回复策略或运营记录。",
+          "interview_probe": "为什么这条内容选择这个发布时间和互动方式？"
+        },
+        {
+          "indicator_id": "MEDIA-DISTRIBUTION-COMMUNITY-I2",
+          "statement": "能从评论、私信或社群反馈中识别二次内容机会或风险。",
+          "acceptable_evidence": "评论归类、用户问题库、二次内容或风险处置记录。",
+          "interview_probe": "哪条负面反馈最后变成了内容或流程改进？"
+        }
+      ],
+      "not_sufficient_evidence": ["只说每天回复评论", "没有反馈分类、内容或关系维护机制"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "MEDIA-DATA-OPTIMIZATION",
+      "family_id": "new_media",
+      "name": "内容数据与优化",
+      "category": "knowledge_skill",
+      "definition": "能基于曝光、点击、完播、互动、转化等数据判断内容表现，并提出可执行的优化假设。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "MEDIA-DATA-OPTIMIZATION-I1",
+          "statement": "能区分不同内容阶段的数据表现，并从标题、开头、节奏或互动等环节提出原因假设。",
+          "acceptable_evidence": "数据截图、内容拆解、版本对比或复盘。",
+          "interview_probe": "播放高但互动低，你会先检查哪三个环节？"
+        },
+        {
+          "indicator_id": "MEDIA-DATA-OPTIMIZATION-I2",
+          "statement": "能通过下一版内容验证或推翻前一版假设。",
+          "acceptable_evidence": "版本 A/B、下一版内容、指标变化或复盘记录。",
+          "interview_probe": "你如何知道改动真的有效，而不是平台波动？"
+        }
+      ],
+      "not_sufficient_evidence": ["只晒爆款结果", "没有对照内容和失败样例"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-TENCENT-CAREERS-PUBLIC", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    },
+    {
+      "competency_id": "MEDIA-COMPLIANCE-RIGHTS",
+      "family_id": "new_media",
+      "name": "内容合规与版权意识",
+      "category": "judgment_skill",
+      "definition": "能识别虚假宣传、侵权素材、隐私、未成年人或平台规则风险，并在内容制作和发布前设置检查。",
+      "source_basis": "official_standard",
+      "observable_indicators": [
+        {
+          "indicator_id": "MEDIA-COMPLIANCE-RIGHTS-I1",
+          "statement": "能为一条内容列出素材来源、授权状态和可能涉及的平台限制。",
+          "acceptable_evidence": "素材清单、授权记录、引用来源或发布审核表。",
+          "interview_probe": "这张图片或这段音乐的使用权如何确认？"
+        },
+        {
+          "indicator_id": "MEDIA-COMPLIANCE-RIGHTS-I2",
+          "statement": "能识别夸大、误导或侵犯隐私的表达，并提出可执行替代方案。",
+          "acceptable_evidence": "文案修改、审核记录、风险案例或发布规范。",
+          "interview_probe": "标题为了点击率想更夸张时，你会怎么处理？"
+        }
+      ],
+      "not_sufficient_evidence": ["只说会遵守规则", "没有素材来源、授权或风险处理记录"],
+      "source_refs": ["SRC-MOHRSS-MEDIA-OPERATOR-2023", "SRC-MOHRSS-INTERNET-MARKETING-2021", "SRC-PROJECT-COMPETENCY-FRAMEWORK"]
+    }
+  ]
+}
+

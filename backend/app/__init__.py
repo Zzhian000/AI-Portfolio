@@ -1,0 +1,1 @@
+"""Career assistant local API."""

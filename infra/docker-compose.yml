@@ -1,0 +1,70 @@
+name: career-evidence-agent
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      APP_ENV: development
+      APP_BASE_URL: http://localhost:4173
+      ALLOWED_ORIGINS: http://localhost:4173
+      DATABASE_URL: postgresql+psycopg://career:career@postgres:5432/career
+      REDIS_URL: redis://redis:6379/0
+      SESSION_SECRET: ${SESSION_SECRET:-local-compose-session-secret}
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:-local-compose-encryption-key}
+      INVITE_CODE: LOCAL-BETA
+      DEV_OTP: "246810"
+      ALLOW_PRIVATE_MODEL_BASE_URL: "true"
+      BUILTIN_LLM_BASE_URL: ${BUILTIN_LLM_BASE_URL:-https://open.bigmodel.cn/api/paas/v4}
+      BUILTIN_LLM_MODEL: ${BUILTIN_LLM_MODEL:-glm-4.7-flash}
+      BUILTIN_LLM_LABEL: ${BUILTIN_LLM_LABEL:-智谱 GLM-4.7-Flash}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: ../frontend
+      args:
+        VITE_ENABLE_LOCAL_LOGIN: "true"
+    depends_on:
+      - api
+    ports:
+      - "4173:80"
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: career
+      POSTGRES_USER: career
+      POSTGRES_PASSWORD: career
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U career -d career"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - career_postgres:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    volumes:
+      - career_redis:/data
+
+volumes:
+  career_postgres:
+  career_redis:
