@@ -10,6 +10,10 @@ x-api-image: &api-image
   build:
     context: ..
     dockerfile: backend/Dockerfile
+    args:
+      DEBIAN_MIRROR: ${DEBIAN_MIRROR:-}
+      DEBIAN_SECURITY_MIRROR: ${DEBIAN_SECURITY_MIRROR:-}
+      PIP_INDEX_URL: ${PIP_INDEX_URL:-}
 
 services:
   postgres:
@@ -109,6 +113,7 @@ services:
       context: ../frontend
       args:
         VITE_ENABLE_LOCAL_LOGIN: "false"
+        ALPINE_MIRROR: ${ALPINE_MIRROR:-}
     restart: unless-stopped
     depends_on:
       api:
@@ -163,6 +168,8 @@ services:
   monitor:
     <<: *api-image
     restart: unless-stopped
+    healthcheck:
+      disable: true
     env_file:
       - path: ${PROD_ENV_FILE:-../.env.production}
         required: true
@@ -185,6 +192,8 @@ services:
   maintenance:
     <<: *api-image
     restart: unless-stopped
+    healthcheck:
+      disable: true
     env_file:
       - path: ${PROD_ENV_FILE:-../.env.production}
         required: true

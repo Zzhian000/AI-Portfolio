@@ -8,7 +8,12 @@ COPY . .
 RUN npm run build
 
 FROM nginx:1.27-alpine
-RUN apk upgrade --no-cache \
+ARG ALPINE_MIRROR=""
+RUN if [ -n "$ALPINE_MIRROR" ]; then \
+      sed -i "s|https://dl-cdn.alpinelinux.org/alpine|$ALPINE_MIRROR|g" \
+        /etc/apk/repositories; \
+    fi \
+    && apk upgrade --no-cache \
     && chown -R 101:101 /usr/share/nginx/html /var/cache/nginx /var/run /etc/nginx/conf.d \
     && touch /var/run/nginx.pid \
     && chown 101:101 /var/run/nginx.pid
