@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -53,6 +54,13 @@ class CareerApiClient:
             raise McpConfigurationError("JOB_ASSISTANT_API_BASE_URL 未配置。")
         if not scope_token.strip():
             raise McpConfigurationError("MCP_SCOPE_TOKEN 未配置。")
+        parsed = urlsplit(base_url)
+        if not parsed.hostname or parsed.scheme not in {"http", "https"}:
+            raise McpConfigurationError("JOB_ASSISTANT_API_BASE_URL 必须是有效 HTTP(S) 地址。")
+        if parsed.scheme == "http" and parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
+            raise McpConfigurationError(
+                "远程 MCP API 必须使用 HTTPS，禁止通过公网明文 HTTP 发送令牌。"
+            )
         self._client = httpx.AsyncClient(
             base_url=base_url.rstrip("/"),
             timeout=httpx.Timeout(timeout_seconds),

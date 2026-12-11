@@ -36,6 +36,11 @@ def test_client_requires_token() -> None:
         CareerApiClient("https://career.example/api/v1", "")
 
 
+def test_client_rejects_plaintext_remote_api() -> None:
+    with pytest.raises(McpConfigurationError, match="HTTPS"):
+        CareerApiClient("http://career.example/api/v1", "scope-token")
+
+
 @pytest.mark.asyncio
 async def test_client_maps_error_without_leaking_payload() -> None:
     def handler(_request: httpx.Request) -> httpx.Response:

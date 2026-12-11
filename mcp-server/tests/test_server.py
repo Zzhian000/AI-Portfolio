@@ -135,7 +135,7 @@ async def test_server_exposes_exactly_three_tools() -> None:
 
 
 @pytest.mark.asyncio
-async def test_jd_judgment_saves_application_by_default() -> None:
+async def test_jd_judgment_saves_application_when_requested() -> None:
     fake = FakeClient()
     server = create_server(fake_factory(fake))
     result = await server.call_tool(
@@ -145,6 +145,7 @@ async def test_jd_judgment_saves_application_by_default() -> None:
             "job_text": JOB,
             "company": "目标公司",
             "job_title": "AI 产品经理",
+            "save_application": True,
         },
     )
     payload = result.structured_content
@@ -154,7 +155,7 @@ async def test_jd_judgment_saves_application_by_default() -> None:
 
 
 @pytest.mark.asyncio
-async def test_jd_judgment_can_skip_save() -> None:
+async def test_jd_judgment_does_not_save_by_default() -> None:
     fake = FakeClient()
     server = create_server(fake_factory(fake))
     result = await server.call_tool(
@@ -162,7 +163,6 @@ async def test_jd_judgment_can_skip_save() -> None:
         {
             "resume_text": RESUME,
             "job_text": JOB,
-            "save_application": False,
         },
     )
     assert result.structured_content["saved_application"] is False

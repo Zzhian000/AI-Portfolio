@@ -63,7 +63,8 @@ python -m venv .venv
 
 ## 工具使用顺序
 
-1. `jd_judgment` 返回 `job_id` 与 `polish_id`；默认会保存投递记录，但不自动投递。
+1. `jd_judgment` 默认只分析并返回 `polish_id`；如果下一步要模拟面试，显式设置
+   `save_application=true`，保存后同时返回 `job_id`。它不会自动投递。
 2. `mock_interview(action="start", job_id=..., resume_polish_id=...)` 开始面试。
 3. `mock_interview(action="reply", interview_id=..., message=...)` 逐轮回答。
 4. `mock_interview(action="finish", interview_id=...)` 生成面试总结。

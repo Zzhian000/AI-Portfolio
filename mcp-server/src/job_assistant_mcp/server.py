@@ -13,8 +13,8 @@ ClientFactory = Callable[[], AbstractAsyncContextManager[CareerApiClient]]
 
 INSTRUCTIONS = """\
 经问只处理用户主动提供的真实求职材料。使用顺序通常为：
-1. 需要比较简历和 JD 时调用 jd_judgment。
-2. 使用 jd_judgment 返回的 job_id 和 polish_id 调用 mock_interview。
+1. 需要比较简历和 JD 时调用 jd_judgment；若下一步要做模拟面试，显式设置保存投递记录。
+2. 使用保存后返回的 job_id 和 polish_id 调用 mock_interview。
 3. 用户要准备项目材料或回看已完成的深挖时调用 project_deep_dive。
 
 不得补写不存在的公司、职责、数字、学历或成果；不得预测录用概率、通过率或保证 Offer。
@@ -66,7 +66,7 @@ def create_server(
         name="jd_judgment",
         description=(
             "比较用户真实简历与目标 JD，找出简历尚未凸显的要求，并在不新增事实的前提下"
-            "生成润色稿。默认把结果保存为投递记录，不自动投递。"
+            "生成润色稿。只有显式要求时才保存为投递记录，不自动投递。"
         ),
     )
     async def jd_judgment(
@@ -76,7 +76,7 @@ def create_server(
         job_title: str = "目标岗位",
         model_name: str | None = None,
         source_url: str | None = None,
-        save_application: bool = True,
+        save_application: bool = False,
     ) -> dict[str, Any]:
         resume = _require_text("resume_text", resume_text, 30)
         job = _require_text("job_text", job_text, 30)
