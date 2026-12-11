@@ -193,6 +193,29 @@ def test_aliyun_sms_client_has_bounded_timeouts(client, monkeypatch):
     assert captured["endpoint"] == "dypnsapi.aliyuncs.com"
 
 
+def test_aliyun_sms_request_uses_dynamic_code_template(client, monkeypatch):
+    captured: dict[str, object] = {}
+
+    class FakeClient:
+        def send_sms_verify_code(self, request):
+            captured["request"] = request
+            raise RuntimeError("stop before network")
+
+    monkeypatch.setattr(aliyun_sms, "_client", lambda _config: FakeClient())
+    config = client.app.state.config
+    config.aliyun_sms_sign_name = "赠送签名"
+    config.aliyun_sms_template_code = "100001"
+    config.aliyun_sms_country_code = "86"
+
+    with pytest.raises(SmsProviderError):
+        aliyun_sms.send_sms_verify_code(config, "13912345678")
+
+    request = captured["request"]
+    assert request.template_param == '{"code":"##code##","min":"5"}'
+    assert request.code_type == 1
+    assert request.country_code == "86"
+
+
 def test_health_ready_checks_redis_when_sms_is_configured(client, monkeypatch):
     monkeypatch.setattr(main_module, "sms_is_configured", lambda _config: True)
 

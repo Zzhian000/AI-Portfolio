@@ -191,7 +191,7 @@ class AppConfig:
         self.aliyun_sms_endpoint = os.getenv(
             "ALIYUN_SMS_ENDPOINT", "dypnsapi.aliyuncs.com"
         )
-        self.aliyun_sms_country_code = os.getenv("ALIYUN_SMS_COUNTRY_CODE", "cn")
+        self.aliyun_sms_country_code = os.getenv("ALIYUN_SMS_COUNTRY_CODE", "86")
         self.aliyun_sms_rate_seconds = int(
             os.getenv("ALIYUN_SMS_RATE_SECONDS", "60")
         )
