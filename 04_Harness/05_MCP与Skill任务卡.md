@@ -8,7 +8,7 @@
 | 上游来源 | PRD §9.11、后端 SSD MCP 边界、算法 SSD §12、Harness Skill 规范 §21 |
 | 目标 | 暴露 JD 判断、模拟面试、项目深挖三个 MCP 工具，并创建三个单一职责 Skill |
 | 非目标 | Web UI、自动投递、自动代聊、实时提词、招聘平台抓取、远程公网 MCP 托管 |
-| 允许文件 | `mcp-server/**`、`skills/**`、MCP 鉴权代码、`backend/scripts/issue_mcp_token.py`、相关测试、环境示例、本任务卡、根 README 的 MCP 集成段落 |
+| 允许文件 | `mcp-server/**`、`skills/**`、MCP 鉴权代码、`backend/scripts/issue_mcp_token.py`、Skill 校验脚本与 CI、相关测试、环境示例、本任务卡、根 README 的 MCP 集成段落 |
 | 禁止文件 | 数据库迁移、前端业务页面、算法规则、生产部署文件、真实凭据 |
 
 ## 权限与认证

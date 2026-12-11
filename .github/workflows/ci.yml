@@ -58,6 +58,24 @@ jobs:
       - run: python -m pip install -r 05_行业库/requirements.txt
       - run: python 05_行业库/scripts/validate_industry_library.py
 
+  mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: mcp-server/pyproject.toml
+      - run: python -m pip install --upgrade pip
+      - working-directory: mcp-server
+        run: python -m pip install -e ".[test]"
+      - working-directory: mcp-server
+        run: python -m pytest
+      - working-directory: mcp-server
+        run: python -m ruff check src tests
+      - run: python scripts/validate_skills.py
+
   frontend:
     runs-on: ubuntu-latest
     steps:
