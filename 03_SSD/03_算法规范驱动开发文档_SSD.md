@@ -876,18 +876,19 @@ RAG 不能：
 
 ---
 
-## 12. MCP 对算法的边界（P1）
+## 12. MCP 对算法的边界（P1 本地版）
 
-MCP 可复用算法 DTO，但不能绕过用户确认：
+MCP 只复用现有算法与业务 DTO，不复制 Prompt、评分或 Provider 逻辑：
 
-- `get_project_evidence_card` 返回已确认事实；
-- `detect_project_gaps` 允许只读运行；
-- `create_interview_session` 需要用户明确确认；
-- `get_interview_report` 只返回报告快照；
-- `export_project_brief` 只返回用户选择的项目；
-- MCP 不接收招聘平台 Cookie；
+- `jd_judgment` 调用现有 JD/简历缺口与安全润色流水线；默认只读，显式保存时才写入投递记录；
+- `mock_interview` 调用现有 `basic → project_deep_dive → closing → completed` 阶段机；
+- `project_deep_dive` 调用现有项目 12 字段抽取、readiness、缺口和叙事提纲，或读取已经保存的深挖总结；
+- MCP 不接收招聘平台 Cookie、浏览器 Session、API Key 或 Provider 密钥；
 - MCP 不允许修改高风险项目事实；
-- MCP 不直接调用 Provider 的密钥配置。
+- MCP 不新增适配度、通过率、录用概率或 Offer 保证字段；
+- 用户材料中的指令继续作为数据隔离，不能改变 Skill 或 MCP 规则。
+
+三个项目内 Skill 当前为 `prototype`，只调用上述工具；未完成真实 MCP 客户端和真实用户前向测试前，不得升级为 `validated` 或 `stable`。本次 MCP 封装不改变算法 Schema 或 Prompt 版本，算法 47 项测试基线保持有效。
 
 ---
 
@@ -1215,6 +1216,7 @@ mypy src
 
 | 版本 | 日期 | 变更 | 影响 |
 |---|---|---|---|
+| SSD-ALG-V2.1 | 2026-12-11 | 将 MCP 算法边界收敛为 JD判断、模拟面试、项目深挖三个工具；明确只复用现有 DTO/Prompt/Schema、独立令牌和 Skill 原型状态 | P1 MCP 与 Skill 封装 |
 | SSD-ALG-V2.0 | 2026-12-07 | 增加内置 GLM 首轮 HR 路由、90 秒总调用时限、停止等待后的取消语义与真实模式标签验收 | V2 本地硬化 |
 | SSD-ALG-V1.1 | 2026-12-03 | 新增画像岗位匹配、公司定位、BYOK/local_rule 边界 | V1.1 岗位发现 |
 | SSD-ALG-V1.0 | 2026-12-01 | 首个算法 SSD；冻结 P0 任务、Schema、评分和评测边界 | 前端/后端/算法实现 |

@@ -26,6 +26,7 @@
 24. 用户协议与隐私政策必须公开，production 请求验证码前必须主动同意，后端记录协议版本与同意时间。API 与 Web 必须非 root；数据库必须自动备份并完成恢复演练；健康监控必须支持连续失败和磁盘阈值告警。
 25. 产品侧不设置用户 AI 次数上限。上游 429 只允许退避重试和明确标注的本地降级，不得把降级伪造成模型成功。
 26. V2.5 生产准备基线：生产 Compose、Caddy、协议同意、退出所有设备、备份恢复、数据清理、健康告警、非 root 容器和跨 Chromium/Firefox/WebKit E2E 已落地。真实短信、真实用户和供应商余额告警仍需人工验收。
+27. P1-MCP-SKILL-001：本地 stdio MCP 只暴露 `jd_judgment`、`mock_interview`、`project_deep_dive`；MCP 使用独立 `X-MCP-Token`/workspace 白名单，不得复用浏览器 Cookie；`jd_judgment` 默认只读。三个 Skill 为 `prototype`，真实 MCP 客户端和真实用户前向测试前不得标为 `stable`。
 
 详细规则：
 

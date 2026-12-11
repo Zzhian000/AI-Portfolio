@@ -41,7 +41,7 @@
 - 语音识别与音频存储；
 - 原生 App；
 - 企业 HR 招聘后台；
-- 完整 MCP Server。
+- 公网多用户远程 MCP Server、OAuth 多租户和 MCP 网关。
 
 ### 0.2 单一事实源
 
@@ -1849,6 +1849,7 @@ mailpit (仅开发)
 
 | 版本 | 日期 | 变更 | 原因 |
 |---|---|---|---|
+| V2.3 | 2026-12-11 | 增加 P1 本地 stdio MCP 的后端桥接：独立 `X-MCP-Token`/workspace 绑定、三工具 API 白名单、HTTPS 远程地址约束、令牌生成脚本与 401/403 测试 | MCP 与 Skill 封装 |
 | V2.2 | 2026-12-08 | 增加不限总次数的 AI 在途并发与上传突发保护、统一 `Retry-After`、依赖清单同步和 14 天备份边界 | 生产稳定与防滥用 |
 | V2.1 | 2026-12-08 | 增加生产 Compose、迁移开关、协议同意记录、退出所有设备、备份恢复、健康监控和非 root 容器 | 生产与安全硬化 |
 | V2.0 | 2026-12-07 | 完成短信三档限流/失败回滚、健康检查、Alembic、AI 90 秒时限、完整导出/删除、路由拆分与生产密钥门禁 | 审计硬化闭环 |
@@ -1862,7 +1863,7 @@ mailpit (仅开发)
 
 ### 22.1 明确做什么
 
-- [x] 只定义 P0，不把语音、OCR、RAG、MCP 偷塞进后端主线；
+- [x] P0 主线不依赖 MCP；P1 只增加三个工具的受限后端桥接，不增加公网多租户 MCP；
 - [x] 明确 Web SPA + FastAPI + worker + DB/Redis/对象存储；
 - [x] 明确每个后台任务的输入、状态、存储和失败回退。
 
@@ -2111,6 +2112,7 @@ basic
 | `E_STATE` | 409 | 已完成面试继续发送 |
 | `E_MODEL` | 502 | 外部模型失败，可重试 |
 | `E_EXPORT` | 500/503 | 文件导出失败 |
+| `E_MCP_SCOPE` | 403 | MCP 令牌访问了三个工具白名单之外的接口 |
 
 ### 26.10 后端验收
 
@@ -2141,3 +2143,46 @@ basic
 - 删除投递不删除历史深挖；
 - Docker 容器能安装中英文 Tesseract 并完成 OCR；
 - PostgreSQL 和 SQLite 测试环境均不发生模型/Schema 漂移。
+- MCP 独立令牌不依赖浏览器 Cookie，只允许三个工具所需 API，错误令牌返回 401、越权路径返回 403。
+
+### 26.11 MCP 桥接与作用域权限
+
+首版不新增公开 `/api/v1/mcp/*` 业务路由；MCP Server 复用现有业务 API，由 `get_auth` 统一识别独立令牌。
+
+环境配置：
+
+```text
+MCP_SCOPE_TOKEN=<至少32字符的独立随机令牌>
+MCP_WORKSPACE_ID=<允许MCP访问的workspace ID>
+```
+
+约束：
+
+- 两项必须成对配置；production 中令牌少于 32 字符时拒绝启动；
+- MCP 请求头固定为 `X-MCP-Token`，不得复用 `career_session`；
+- 令牌只绑定一个 workspace，鉴权上下文使用 `session_id="mcp"`，不能访问退出、设置、导出或删除接口；
+- 允许的方法和路径：
+  - `POST /api/v1/jd-assistant/analyze`
+  - `POST /api/v1/jd-assistant/{polish_id}/save-application`
+  - `POST /api/v1/interviews`
+  - `GET /api/v1/interviews/{id}`
+  - `POST /api/v1/interviews/{id}/messages`
+  - `POST /api/v1/interviews/{id}/finish`
+  - `GET /api/v1/deep-dives`
+  - `POST /api/v1/projects`
+  - `GET /api/v1/projects/{id}`
+  - `POST /api/v1/projects/{id}/extract|evidence|confirm|narrative`
+- 令牌错误返回 `401 E_AUTH`；令牌有效但路径不在白名单时返回 `403 E_MCP_SCOPE`；
+- MCP Server 对非 loopback API 地址强制 HTTPS，避免通过公网明文 HTTP 发送令牌；
+- `jd_judgment` 默认只分析；只有显式 `save_application=true` 才写入投递记录；
+- 三个工具只复用现有业务 DTO，不复制算法实现，不直接读取 Provider Key；
+- 不记录 MCP 令牌、Cookie、简历、JD、回答或项目正文到日志。
+
+运维入口：
+
+```powershell
+docker compose -f infra/docker-compose.prod.yml exec api `
+  python scripts/issue_mcp_token.py --email your-account@example.com
+```
+
+脚本只输出令牌与 workspace ID，不写入文件。轮换时更新 `MCP_SCOPE_TOKEN` 并重启 API。
