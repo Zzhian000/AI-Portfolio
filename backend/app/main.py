@@ -201,6 +201,8 @@ class AppConfig:
         self.aliyun_sms_global_daily_limit = int(
             os.getenv("ALIYUN_SMS_GLOBAL_DAILY_LIMIT", "80")
         )
+        self.mcp_scope_token = os.getenv("MCP_SCOPE_TOKEN", "")
+        self.mcp_workspace_id = os.getenv("MCP_WORKSPACE_ID", "")
         self.ai_account_in_flight_limit = max(
             1, int(os.getenv("AI_ACCOUNT_IN_FLIGHT_LIMIT", "2"))
         )
@@ -238,6 +240,15 @@ class AppConfig:
             ):
                 raise RuntimeError(
                     "Production requires complete Alibaba Cloud SMS credentials."
+                )
+        if bool(self.mcp_scope_token) != bool(self.mcp_workspace_id):
+            raise RuntimeError(
+                "MCP_SCOPE_TOKEN and MCP_WORKSPACE_ID must be configured together."
+            )
+        if self.app_env == "production" and self.mcp_scope_token:
+            if len(self.mcp_scope_token) < 32:
+                raise RuntimeError(
+                    "Production MCP_SCOPE_TOKEN must contain at least 32 characters."
                 )
 
 

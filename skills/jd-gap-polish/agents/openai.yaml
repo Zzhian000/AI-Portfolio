@@ -1,0 +1,4 @@
+interface:
+  display_name: "JD 判断与润色"
+  short_description: "比较真实简历与目标 JD，输出缺口和事实安全的润色版本"
+  default_prompt: "使用 jd_judgment 分析这份简历和目标 JD，不编造任何个人事实。"

@@ -144,6 +144,36 @@ infra/docker-compose.prod.yml
 
 详细步骤见 [infra/README.prod.md](infra/README.prod.md)。
 
+## MCP 与 Skills
+
+`mcp-server/` 通过现有 API 暴露且只暴露三个工具：
+
+- `jd_judgment`：JD 判断、事实约束下的简历润色，可选保存投递记录；
+- `mock_interview`：开始、逐轮回复和结束模拟面试；
+- `project_deep_dive`：准备项目证据与追问提纲，或读取已完成的深挖记录。
+
+MCP 使用独立的 `X-MCP-Token`，不继承浏览器 Cookie。后端需成对配置：
+
+```text
+MCP_SCOPE_TOKEN=至少32位的独立随机令牌
+MCP_WORKSPACE_ID=允许MCP访问的工作区ID
+```
+
+启动本地 MCP Server：
+
+```powershell
+cd mcp-server
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[test]"
+$env:JOB_ASSISTANT_API_BASE_URL = "http://127.0.0.1:8000/api/v1"
+$env:MCP_SCOPE_TOKEN = "与后端一致的独立令牌"
+.\.venv\Scripts\python.exe -m job_assistant_mcp.server
+```
+
+客户端配置见 [mcp-server/README.md](mcp-server/README.md)。三个单一职责 Skill 位于 `skills/`：
+`jd-gap-polish`、`interview-phase-orchestrator`、`deep-dive-review`。它们当前标记为
+`prototype`，需在真实用户链路上继续验证后才能升级为稳定版本。
+
 ## 数据与隐私
 
 经问处理手机号、简历、JD、面试回答和项目材料。使用内置模型时，相关材料会发送到智谱 API；验证码由阿里云号码认证服务处理。
